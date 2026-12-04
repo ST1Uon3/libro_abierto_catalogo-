@@ -191,7 +191,85 @@ function invertir(comparar) {
     return (a, b) => comparar(b, a);
 }
 
+/*
+ * Combina dos arreglos previamente ordenados.
+ * Cuando dos elementos son iguales, conserva primero el de la izquierda;
+ * esta decisión es fundamental para mantener la estabilidad del algoritmo.
+ */
+function mezclar(izquierda, derecha, comparar, estadisticas = null) {
+    const resultado = [];
 
+    let i = 0;
+    let j = 0;
+
+    while (i < izquierda.length && j < derecha.length) {
+        if (estadisticas) {
+            estadisticas.comparaciones++;
+        }
+
+        if (comparar(izquierda[i], derecha[j]) <= 0) {
+            resultado.push(izquierda[i]);
+            i++;
+        } else {
+            resultado.push(derecha[j]);
+            j++;
+        }
+    }
+
+    // Los elementos restantes ya están ordenados y pueden agregarse directamente.
+    while (i < izquierda.length) {
+        resultado.push(izquierda[i]);
+        i++;
+    }
+
+    while (j < derecha.length) {
+        resultado.push(derecha[j]);
+        j++;
+    }
+
+    return resultado;
+}
+
+/*
+ * Ordena recursivamente un arreglo mediante Merge Sort.
+ * Cada división reduce el problema a la mitad y después combina
+ * los resultados parciales en un arreglo ordenado.
+ */
+function mergeSort(arreglo, comparar) {
+    const estadisticas = {
+        comparaciones: 0
+    };
+
+    function ordenar(datos) {
+        // Un arreglo de cero o un elemento ya está ordenado.
+        if (datos.length <= 1) {
+            return datos;
+        }
+
+        const mitad = Math.floor(datos.length / 2);
+
+        const izquierda = datos.slice(0, mitad);
+        const derecha = datos.slice(mitad);
+
+        const izquierdaOrdenada = ordenar(izquierda);
+        const derechaOrdenada = ordenar(derecha);
+
+        return mezclar(
+            izquierdaOrdenada,
+            derechaOrdenada,
+            comparar,
+            estadisticas
+        );
+    }
+
+    const resultado = ordenar(arreglo);
+
+    return {
+        arreglo: resultado,
+        comparaciones: estadisticas.comparaciones,
+        intercambios: 0
+    };
+}
 
 module.exports = {
     bubbleSort,
@@ -199,8 +277,9 @@ module.exports = {
     selectionSort,
     insertionSort,
     porAnio,
-    compararTexto,
     porAutorYTitulo,
     porPrestamosDesc,
-    invertir
+    invertir,
+    mezclar,
+    mergeSort
 };
