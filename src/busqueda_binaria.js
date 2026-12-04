@@ -92,8 +92,85 @@ function buscarPorIsbnRecursivo(
     return buscar(inicio, fin, 0);
 }
 
+
+/*
+ * Busca la primera posición de un ISBN repetido.
+ * Aunque encuentra una coincidencia, continúa hacia la izquierda
+ * para comprobar si existen copias anteriores.
+ */
+function primeraPosicionIsbn(librosOrdenados, isbn) {
+    const isbnBuscado = String(isbn).trim();
+
+    let inicio = 0;
+    let fin = librosOrdenados.length - 1;
+    let primeraPosicion = -1;
+    let comparaciones = 0;
+
+    while (inicio <= fin) {
+        const medio = Math.floor((inicio + fin) / 2);
+        const comparacion =
+            librosOrdenados[medio].isbn.localeCompare(isbnBuscado);
+
+        comparaciones++;
+
+        if (comparacion === 0) {
+            primeraPosicion = medio;
+            fin = medio - 1;
+        } else if (comparacion < 0) {
+            inicio = medio + 1;
+        } else {
+            fin = medio - 1;
+        }
+    }
+
+    return {
+        posicion: primeraPosicion,
+        comparaciones: comparaciones
+    };
+}
+
+/*
+ * Encuentra todas las copias de un ISBN.
+ * Primero localiza su primera posición mediante búsqueda binaria
+ * y después recorre hacia la derecha mientras el ISBN coincida.
+ */
+function buscarCopiasPorIsbn(librosOrdenados, isbn) {
+    const busqueda = primeraPosicionIsbn(librosOrdenados, isbn);
+
+    if (busqueda.posicion === -1) {
+        return {
+            resultados: [],
+            comparaciones: busqueda.comparaciones
+        };
+    }
+
+    const resultados = [];
+    let comparaciones = busqueda.comparaciones;
+
+    for (
+        let i = busqueda.posicion;
+        i < librosOrdenados.length;
+        i++
+    ) {
+        comparaciones++;
+
+        if (librosOrdenados[i].isbn !== String(isbn).trim()) {
+            break;
+        }
+
+        resultados.push(librosOrdenados[i]);
+    }
+
+    return {
+        resultados: resultados,
+        comparaciones: comparaciones
+    };
+}
+
 module.exports = {
     ordenarPorIsbn,
     buscarPorIsbn,
-    buscarPorIsbnRecursivo
+    buscarPorIsbnRecursivo,
+    primeraPosicionIsbn,
+    buscarCopiasPorIsbn
 };
