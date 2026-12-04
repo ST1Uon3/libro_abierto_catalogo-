@@ -1463,3 +1463,114 @@ Merge Sort ofrece una solución eficiente cuando se necesita ordenar una parte c
 También se incorporó un mecanismo de autocompletado que combina Merge Sort y búsqueda binaria. Al localizar primero el límite inferior del prefijo y recuperar únicamente las coincidencias consecutivas, se evita recorrer innecesariamente todo el catálogo.
 
 Estas funcionalidades preparan Libro Abierto para integrar sus algoritmos de búsqueda y ordenamiento en la versión 1.0 del siguiente MiniReto.
+
+# CIERRE DE SEMANA — LIBRO ABIERTO v1.0
+
+## Resumen de los doce MiniRetos
+
+### Día 1 — Construcción del catálogo y las búsquedas
+
+#### MiniReto 1 — Estantería digital
+
+Se creó el modelo de datos de los libros, una muestra inicial y un generador de catálogos con ISBN únicos. Se establecieron los datos que utilizan las funcionalidades posteriores.
+
+#### MiniReto 2 — Buscar sin orden
+
+Se implementaron búsquedas lineales por título, autor y palabra. Se incorporó el conteo de comparaciones para estudiar su comportamiento.
+
+#### MiniReto 3 — Buscar en orden
+
+Se implementó la búsqueda binaria iterativa y recursiva por ISBN. Se comprobó que necesita datos ordenados y se comparó su eficiencia con la búsqueda lineal.
+
+#### MiniReto 4 — Libro Abierto v0.1
+
+Se integraron las búsquedas en un primer catálogo funcional. Se incorporó el manejo de copias con ISBN repetido y se documentó qué búsqueda corresponde a cada consulta.
+
+### Día 2 — Algoritmos de ordenamiento y rendimiento
+
+#### MiniReto 5 — Bubble Sort
+
+Se implementó Bubble Sort optimizado, con conteo de comparaciones e intercambios, copia del arreglo y salida temprana cuando los datos ya están ordenados.
+
+#### MiniReto 6 — Selection Sort e Insertion Sort
+
+Se implementaron dos algoritmos adicionales y se comparó su comportamiento con datos aleatorios, ordenados, invertidos y casi ordenados.
+
+#### MiniReto 7 — Comparadores y estabilidad
+
+Se incorporaron comparadores por autor, título, año y préstamos. Se experimentó con la estabilidad de los algoritmos y se comprobó que Selection Sort no es estable.
+
+#### MiniReto 8 — Libro Abierto v0.2
+
+Se construyó un laboratorio para comparar algoritmos y medir su rendimiento con distintos tamaños y estados de entrada. Se establecieron recomendaciones basadas en las mediciones.
+
+### Día 3 — Algoritmos avanzados y funcionalidades finales
+
+#### MiniReto 9 — Merge Sort
+
+Se implementó Merge Sort mediante división y mezcla. Se comprobó su estabilidad, su complejidad O(n log n) y su utilidad para ordenar catálogos grandes.
+
+#### MiniReto 10 — Quick Sort y el pivote
+
+Se implementó Quick Sort con pivote fijo y una variante con mediana de tres. Se estudió el peor caso cuadrático y se comparó la estabilidad y el uso de memoria con Merge Sort.
+
+#### MiniReto 11 — Más prestados y autocompletar
+
+Se implementó el ranking Top-K mediante Merge Sort y selección parcial. También se desarrolló el autocompletado mediante normalización de textos, búsqueda binaria de límite inferior y comparación por prefijo.
+
+En la medición de 10.000 libros se obtuvieron los siguientes tiempos:
+
+| k | Merge Sort | Selección parcial |
+|---:|---:|---:|
+| 10 | 5.616 ms | 0.993 ms |
+| 5.000 | 2.498 ms | 60.389 ms |
+
+Los resultados mostraron que la selección parcial conviene para k pequeño, mientras que Merge Sort resulta más eficiente cuando k representa una parte considerable del catálogo.
+
+La búsqueda por prefijo presenta una complejidad O(log n + k).
+
+#### MiniReto 12 — Libro Abierto v1.0
+
+Se integraron las búsquedas lineales, la búsqueda binaria, Merge Sort, Quick Sort, Top-K y autocompletar en una demostración ejecutable con un solo comando.
+
+Se actualizó el laboratorio para comparar cinco algoritmos con 1.000 y 10.000 libros, y los algoritmos avanzados también con 100.000 libros.
+
+Se completó la documentación del producto, la tabla comparativa de algoritmos y las decisiones técnicas.
+
+## Arquitectura final del producto
+
+Libro Abierto v1.0 reúne cuatro grupos funcionales:
+
+1. **Datos:** muestra de libros y generador de catálogos.
+2. **Búsqueda:** búsquedas lineales, búsqueda binaria por ISBN y autocompletado por prefijo.
+3. **Ordenamiento y ranking:** Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quick Sort y Top-K.
+4. **Evaluación y documentación:** laboratorio de rendimiento, pruebas, README y bitácora.
+
+## Comandos principales
+
+```bash
+node src/catalogo.js
+node src/laboratorio.js
+```
+
+## Verificación final
+
+- [x] La demostración completa se ejecuta correctamente.
+- [x] Las consultas por título, autor e ISBN devuelven resultados.
+- [x] El ranking Top 10 aparece ordenado de mayor a menor.
+- [x] Los tres ejemplos de autocompletar muestran sugerencias.
+- [x] La exhibición aparece ordenada por año.
+- [x] El laboratorio verifica el orden de los cinco algoritmos.
+- [x] Merge Sort y Quick Sort completan la prueba de 100.000 libros.
+- [x] README y bitácora están actualizados.
+- [x] Los cambios están registrados en commits independientes.
+- [x] El repositorio se puede clonar y ejecutar desde cero.
+- [x] La versión v1.0 está etiquetada y publicada.
+
+## Conclusión de la semana
+
+Durante los doce MiniRetos se construyó progresivamente un catálogo digital que integra estructuras de datos, búsquedas, algoritmos de ordenamiento y mediciones de rendimiento.
+
+El resultado es Libro Abierto v1.0: una demostración funcional y documentada que permite consultar, ordenar, explorar y analizar un catálogo de libros, respaldando las decisiones técnicas con complejidad algorítmica y mediciones experimentales.
+
+**Fin de la semana de Algoritmia 2 — Libro Abierto v1.0.**
