@@ -151,10 +151,56 @@ function insertionSort(arreglo, comparar) {
 }
 
 
+/*
+ * Compara textos ignorando mayúsculas, minúsculas y tildes.
+ * Se utiliza para construir los criterios de ordenamiento.
+ */
+function compararTexto(a, b) {
+    return a.localeCompare(b, "es", {
+        sensitivity: "base"
+    });
+}
+
+/*
+ * Ordena primero por autor y, cuando los autores coinciden,
+ * utiliza el título como segundo criterio.
+ */
+function porAutorYTitulo(a, b) {
+    const comparacionAutor = compararTexto(a.autor, b.autor);
+
+    if (comparacionAutor !== 0) {
+        return comparacionAutor;
+    }
+
+    return compararTexto(a.titulo, b.titulo);
+}
+
+/*
+ * Ordena los libros desde el mayor número de préstamos
+ * hasta el menor.
+ */
+function porPrestamosDesc(a, b) {
+    return b.prestamos - a.prestamos;
+}
+
+/*
+ * Recibe un comparador y devuelve otro que invierte
+ * su criterio de ordenamiento.
+ */
+function invertir(comparar) {
+    return (a, b) => comparar(b, a);
+}
+
+
+
 module.exports = {
     bubbleSort,
     bubbleSortOriginal,
     selectionSort,
     insertionSort,
-    porAnio
+    porAnio,
+    compararTexto,
+    porAutorYTitulo,
+    porPrestamosDesc,
+    invertir
 };
