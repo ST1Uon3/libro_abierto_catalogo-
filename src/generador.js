@@ -1,3 +1,4 @@
+const { bubbleSort, porAnio } = require("./ordenamiento");
 
 function numeroAleatorio(maximo) {
     return Math.floor(Math.random() * maximo);
@@ -142,4 +143,39 @@ for (let i = 0; i < copiasDuplicadas; i++) {
 return catalogo;
 }
 
-module.exports = { generarCatalogo };
+
+/*
+ * Genera un catálogo ordenado por año y desordena una pequeña
+ * sección del final para simular la llegada de nuevos libros.
+ */
+function casiOrdenado(n, cambios) {
+    if (!Number.isSafeInteger(cambios) || cambios < 0 || cambios > n) {
+        throw new Error(
+            "Los cambios deben ser un entero entre 0 y la cantidad de libros."
+        );
+    }
+
+    const catalogo = generarCatalogo(n);
+
+    // Primero organizamos todos los libros por año.
+    const ordenado = bubbleSort(catalogo, porAnio).arreglo;
+
+    // Invertimos el pequeño segmento final para introducir desorden.
+    const inicio = n - cambios;
+
+    for (let i = 0; i < Math.floor(cambios / 2); i++) {
+        const izquierda = inicio + i;
+        const derecha = n - 1 - i;
+
+        [ordenado[izquierda], ordenado[derecha]] =
+            [ordenado[derecha], ordenado[izquierda]];
+    }
+
+    return ordenado;
+}
+
+
+module.exports = {
+    generarCatalogo,
+    casiOrdenado
+};
