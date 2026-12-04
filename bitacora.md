@@ -886,3 +886,95 @@ La estabilidad es una característica importante porque permite realizar ordenam
 Bubble Sort e Insertion Sort son estables en sus implementaciones actuales. Selection Sort, al utilizar intercambios directos, no garantiza estabilidad.
 
 También se implementó una función de orden superior para invertir cualquier comparador y reutilizar la lógica de ordenamiento.
+
+
+# Día 2 — MiniReto 8: Laboratorio de rendimiento v0.2
+
+## 1. Objetivo
+
+Construir un laboratorio para comparar Bubble Sort, Selection Sort e Insertion Sort con diferentes tamaños y estados iniciales de datos.
+
+También se utilizó el método `sort()` de JavaScript como referencia de tiempo.
+
+## 2. Configuración del experimento
+
+Se utilizaron cuatro tamaños de catálogo:
+
+- 500 libros.
+- 1.000 libros.
+- 2.000 libros.
+- 4.000 libros.
+
+Se evaluaron cuatro escenarios:
+
+- Aleatorio.
+- Ordenado.
+- Invertido.
+- Casi ordenado.
+
+En cada ejecución se midieron las comparaciones, los intercambios o desplazamientos y el tiempo de ejecución.
+
+## 3. Resultados
+
+Las mediciones completas se obtienen ejecutando:
+
+`node src/laboratorio.js`
+
+La tabla generada contiene 64 registros: cuatro tamaños, cuatro estados y cuatro métodos de ordenamiento.
+
+La columna de verificación permite comprobar que todos los algoritmos entregan resultados correctamente ordenados.
+
+## 4. Análisis del crecimiento
+
+Selection Sort realiza la siguiente cantidad de comparaciones:
+
+| Libros | Comparaciones |
+|---:|---:|
+| 500 | 124.750 |
+| 1.000 | 499.500 |
+| 2.000 | 1.999.000 |
+| 4.000 | 7.998.000 |
+
+Al duplicar el tamaño del catálogo, las comparaciones aumentan aproximadamente cuatro veces.
+
+Esto corresponde al crecimiento cuadrático O(n²).
+
+Los tiempos medidos pueden variar por las condiciones de ejecución, pero permiten observar la tendencia de crecimiento.
+
+Bubble Sort optimizado e Insertion Sort pueden presentar mejores resultados cuando los datos están ordenados o casi ordenados.
+
+## 5. Recomendaciones para la red de bibliotecas
+
+### Reordenamiento nocturno de 10.000 libros
+
+Se recomienda utilizar el método `sort()` nativo como referencia de producción mientras se implementa una alternativa más eficiente.
+
+Los algoritmos básicos presentan un costo elevado en catálogos grandes, especialmente en sus peores casos.
+
+### Inserción diaria de libros
+
+Se recomienda Insertion Sort cuando se agregan pocos libros a un catálogo previamente ordenado.
+
+Este algoritmo aprovecha el orden existente y desplaza únicamente los elementos necesarios.
+
+### Listas de exhibición de 20 libros
+
+Se recomienda Insertion Sort o Bubble Sort optimizado.
+
+Para cantidades pequeñas son algoritmos sencillos de implementar, comprender y mantener.
+
+## 6. Verificación automática
+
+El laboratorio comprueba cada resultado mediante una función que revisa que ningún elemento esté ubicado después de otro que debería ir primero.
+
+Los resultados correctos se identifican con `OK`. Si un algoritmo produce un orden incorrecto, se muestra `FALLA` y se informa el error.
+
+## 7. Conclusión
+
+El rendimiento de un algoritmo depende del tamaño del catálogo y de la organización inicial de sus datos.
+
+Selection Sort mantiene una cantidad cuadrática de comparaciones. Bubble Sort optimizado puede terminar anticipadamente cuando el catálogo ya está ordenado, e Insertion Sort aprovecha especialmente los datos casi ordenados.
+
+El laboratorio de Libro Abierto v0.2 permite comparar estas diferencias mediante mediciones y justifica que no existe un único algoritmo básico ideal para todos los procesos de la biblioteca.
+
+La siguiente etapa consiste en estudiar algoritmos más eficientes para catálogos grandes.
