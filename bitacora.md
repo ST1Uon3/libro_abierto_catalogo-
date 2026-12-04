@@ -281,3 +281,167 @@ Cambios realizados mediante commits independientes:
 - `feat: implementar búsquedas lineales del catálogo`
 - `feat: agregar medición de comparaciones de búsqueda`
 - `docs: documentar análisis y traza de búsqueda lineal`
+
+
+# DÍA 1 — MINIRETO 3: BÚSQUEDA BINARIA
+
+## 1. Objetivo
+
+Implementar la búsqueda binaria en sus versiones iterativa y recursiva para localizar libros mediante su ISBN.
+
+También se comparó su rendimiento con la búsqueda lineal y se comprobó la importancia de mantener los datos ordenados.
+
+## 2. Ordenamiento del catálogo
+
+Se implementó `ordenarPorIsbn(libros)` en `src/busqueda_binaria.js`.
+
+La función crea una copia del catálogo y utiliza `sort()` con `localeCompare()` para ordenar los ISBN de menor a mayor.
+
+Se decidió ordenar una copia para conservar intacto el arreglo original.
+
+## 3. Búsqueda binaria iterativa
+
+Se implementó `buscarPorIsbn(librosOrdenados, isbn)`.
+
+El algoritmo utiliza tres variables:
+
+- `inicio`: primera posición del intervalo.
+- `fin`: última posición del intervalo.
+- `medio`: posición central calculada con `Math.floor()`.
+
+En cada iteración compara el ISBN buscado con el ISBN central y descarta la mitad que no puede contener el resultado.
+
+Devuelve el libro y el número de comparaciones realizadas. Si no encuentra el identificador, devuelve `null` como resultado.
+
+## 4. Búsqueda binaria recursiva
+
+Se implementó `buscarPorIsbnRecursivo(librosOrdenados, isbn, inicio, fin)`.
+
+Esta versión aplica la misma estrategia de la implementación iterativa, pero utiliza llamadas recursivas para reducir el intervalo.
+
+Se comprobó que ambas versiones encuentran los mismos libros y devuelven resultados equivalentes.
+
+## 5. Traza de búsqueda con ocho libros
+
+### 5.1. Catálogo ordenado
+
+| Posición | ISBN | Título |
+|---:|---|---|
+| 0 | 9789584264879 | Rosario Tijeras |
+| 1 | 9789584270344 | El olvido que seremos |
+| 2 | 9789584276049 | La casa de las dos palmas |
+| 3 | 9789584295125 | Cien años de soledad |
+| 4 | 9789587047462 | Delirio |
+| 5 | 9789587434477 | Satanás |
+| 6 | 9789588886121 | La vorágine |
+| 7 | 9789588948485 | Los ejércitos |
+
+### 5.2. Búsqueda de un ISBN existente
+
+ISBN buscado: `9789587047462`.
+
+| Paso | Inicio | Fin | Medio | Resultado |
+|---:|---:|---:|---:|---|
+| 1 | 0 | 7 | 3 | Buscar a la derecha |
+| 2 | 4 | 7 | 5 | Buscar a la izquierda |
+| 3 | 4 | 4 | 4 | Encontrado |
+
+El libro Delirio fue localizado en tres comparaciones.
+
+### 5.3. Búsqueda de un ISBN inexistente
+
+ISBN buscado: `9789586000000`.
+
+| Paso | Inicio | Fin | Medio | Resultado |
+|---:|---:|---:|---:|---|
+| 1 | 0 | 7 | 3 | Buscar a la derecha |
+| 2 | 4 | 7 | 5 | Buscar a la izquierda |
+| 3 | 4 | 4 | 4 | Buscar a la izquierda |
+
+Después del tercer paso, inicio queda en 4 y fin en 3. El intervalo se encuentra vacío y el algoritmo devuelve `null`.
+
+## 6. Comparación de rendimiento
+
+Se creó `src/comparar_busquedas.js` para evaluar los algoritmos con catálogos de 1.000, 10.000 y 1.000.000 de libros.
+
+Se utilizaron registros de prueba con ISBN-13 únicos y dígitos de control calculados.
+
+La búsqueda se realizó sobre el último elemento para medir el peor caso de la búsqueda lineal.
+
+### 6.1. Resultados
+
+| Libros | Lineal | Binaria iterativa | Binaria recursiva | Máximo teórico |
+|---:|---:|---:|---:|---:|
+| 1.000 | 1.000 | 10 | 10 | 10 |
+| 10.000 | 10.000 | 14 | 14 | 14 |
+| 1.000.000 | 1.000.000 | 20 | 20 | 20 |
+
+### 6.2. Cálculo del máximo teórico
+
+Se utilizó la fórmula:
+
+`Math.ceil(Math.log2(n + 1))`
+
+Donde `n` representa la cantidad de elementos del catálogo.
+
+Los resultados demuestran que la búsqueda binaria presenta un crecimiento logarítmico, mientras que la búsqueda lineal presenta un crecimiento lineal.
+
+Complejidades:
+
+- Búsqueda lineal: O(n).
+- Búsqueda binaria: O(log n).
+
+La búsqueda binaria requiere que los elementos estén ordenados previamente.
+
+## 7. Demostración de la importancia del ordenamiento
+
+Se probó la búsqueda del ISBN `9789588886121`, correspondiente a La vorágine, directamente sobre la muestra original sin ordenar.
+
+| Paso | Inicio | Fin | Medio | Libro examinado |
+|---:|---:|---:|---:|---|
+| 1 | 0 | 7 | 3 | Delirio |
+| 2 | 4 | 7 | 5 | Los ejércitos |
+| 3 | 4 | 4 | 4 | Rosario Tijeras |
+
+El algoritmo termina sin encontrar el ISBN, aunque el libro sí existe en el catálogo original.
+
+Esto sucede porque el orden de los elementos no permite descartar mitades de manera segura.
+
+Al ordenar el catálogo por ISBN antes de buscar, el algoritmo encuentra correctamente el libro.
+
+Se demuestra así que el ordenamiento es una condición indispensable para utilizar búsqueda binaria correctamente.
+
+## 8. Validaciones realizadas
+
+- Se comprobaron los ocho ISBN de la muestra con ambas implementaciones.
+- Se verificó que los dos algoritmos devuelven el mismo resultado.
+- Se comprobó el comportamiento con ISBN inexistentes.
+- Se compararon catálogos de tres tamaños.
+- Se verificó el límite de 20 comparaciones para un millón de elementos.
+- Se demostró el comportamiento incorrecto de la búsqueda binaria sobre datos desordenados.
+
+## 9. Decisiones técnicas
+
+- Se utilizó `sort()` y `localeCompare()` para ordenar por ISBN.
+- Se conservó el catálogo original mediante una copia.
+- Se utilizó `Math.floor()` para calcular los puntos medios.
+- Se implementaron las versiones iterativa y recursiva.
+- Se utilizó `Math.log2()` para calcular el máximo teórico.
+- Se construyeron datos de prueba eficientes para evaluar un millón de registros.
+
+## 10. Conclusión
+
+La búsqueda binaria permite reducir significativamente el número de comparaciones cuando el catálogo está ordenado.
+
+En un catálogo de un millón de libros, la búsqueda lineal puede necesitar un millón de comparaciones, mientras que la búsqueda binaria necesita como máximo 20.
+
+El ordenamiento previo representa una condición necesaria para aprovechar esta eficiencia.
+
+## 11. Control de versiones
+
+Cambios registrados mediante commits independientes:
+
+- `feat: implementar búsqueda binaria iterativa y recursiva`
+- `feat: comparar rendimiento de búsquedas lineal y binaria`
+- `docs: documentar búsqueda binaria y análisis de rendimiento`
+
