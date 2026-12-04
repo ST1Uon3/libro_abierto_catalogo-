@@ -1,26 +1,38 @@
 
-# 📚 Libro Abierto — Catálogo de Biblioteca
+# 📚 Libro Abierto — Buscador de Catálogo v0.1
 
-Proyecto desarrollado durante la Semana 3 de Algoritmia 2.
+## Descripción
 
-Su propósito es modelar un catálogo bibliográfico y generar grandes cantidades de libros para probar y analizar diferentes algoritmos de búsqueda.
+Libro Abierto es un proyecto de gestión y consulta de catálogos bibliográficos desarrollado como parte de la Semana 3 de Algoritmia 2.
 
-## 🎯 Objetivo
+Su objetivo es representar un catálogo de libros y permitir búsquedas eficientes mediante algoritmos lineales y binarios.
 
-Construir una estructura inicial de catálogo mediante arreglos de objetos y desarrollar un generador de libros con identificadores ISBN únicos.
+La versión 0.1 integra un generador de libros, un sistema de ordenamiento por ISBN y un buscador que selecciona el algoritmo según el tipo de consulta.
 
-El proyecto servirá como base para implementar consultas por título, autor e ISBN en los siguientes MiniRetos.
+También permite representar ejemplares repetidos de un mismo ISBN, registrados en distintas sedes.
 
-## ⚙️ Tecnologías utilizadas
+## Funcionalidades
 
-- JavaScript
-- Node.js
-- Visual Studio Code
-- Git
-- GitHub
-- PowerShell
+- Generación de catálogos de prueba.
+- Generación de ISBN-13 con dígito de control.
+- Inserción opcional de copias con ISBN repetidos.
+- Búsqueda lineal por título.
+- Búsqueda lineal por autor.
+- Búsqueda por palabra contenida en el título.
+- Ordenamiento del catálogo por ISBN.
+- Búsqueda binaria iterativa por ISBN.
+- Búsqueda binaria recursiva por ISBN.
+- Localización de la primera aparición de un ISBN.
+- Recuperación de todas las copias consecutivas de un ISBN.
+- Reporte de consultas y comparaciones realizadas.
 
-## 📂 Estructura del proyecto
+## Tecnologías utilizadas
+
+- JavaScript.
+- Node.js.
+- Git y GitHub.
+
+## Estructura del proyecto
 
 ```text
 libro_abierto_catalogo/
@@ -28,131 +40,97 @@ libro_abierto_catalogo/
 ├── src/
 │   ├── muestra.js
 │   ├── generador.js
-│   └── explorar.js
+│   ├── explorar.js
+│   ├── busqueda.js
+│   ├── medir_busqueda.js
+│   ├── busqueda_binaria.js
+│   ├── comparar_busquedas.js
+│   └── catalogo.js
 │
 ├── bitacora.md
 └── README.md
 ```
 
-## 📖 Modelo de datos
+## Requisitos
 
-Cada libro se representa mediante un objeto de JavaScript con las siguientes propiedades:
-
-| Propiedad | Tipo | Descripción |
-|---|---|---|
-| `isbn` | String | Identificador bibliográfico de 13 dígitos. |
-| `titulo` | String | Título de la obra. |
-| `autor` | String | Nombre del autor. |
-| `anio` | Number | Año de publicación. |
-| `prestamos` | Number | Cantidad de préstamos registrados. |
-
-El ISBN se almacena como texto porque es un identificador y no una cantidad numérica.
-
-## 🧩 Funcionalidades
-
-### 1. Muestra inicial
-
-Archivo: `src/muestra.js`
-
-Contiene ocho libros de referencia con información bibliográfica y cantidad de préstamos.
-
-### 2. Generador de catálogos
-
-Archivo: `src/generador.js`
-
-Implementa la función `generarCatalogo(n)`, que permite crear una cantidad determinada de libros con:
-
-- ISBN únicos de 13 dígitos.
-- Títulos generados mediante combinaciones de palabras.
-- Autores generados mediante nombres y apellidos.
-- Años entre 1900 y 2026.
-- Préstamos entre 0 y 500.
-
-Se utiliza un `Set` para controlar que no se repitan los ISBN.
-
-### 3. Exploración del catálogo
-
-Archivo: `src/explorar.js`
-
-Genera un catálogo de 10.000 libros y presenta:
-
-- Los primeros cinco registros.
-- El año de publicación más antiguo.
-- El año de publicación más reciente.
-- La suma total de préstamos.
-- La cantidad total de libros.
-
-## 🚀 Instalación y ejecución
-
-### Requisitos previos
+Para ejecutar el proyecto necesitas:
 
 - Node.js instalado.
-- Git instalado.
-- Visual Studio Code recomendado.
+- Git.
+- Un editor de código, como Visual Studio Code.
 
-### Ejecutar el proyecto
+## Instalación y ejecución
 
-Clonar el repositorio:
+Clona el repositorio:
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/ST1Uon3/libro_abierto_catalogo-
 ```
 
-Ingresar a la carpeta:
+Entra en la carpeta:
 
 ```bash
 cd libro_abierto_catalogo
 ```
 
-Ejecutar la exploración:
+Ejecuta el buscador integrado:
 
 ```bash
-node src/explorar.js
+node src/catalogo.js
 ```
 
-No se requieren dependencias externas para ejecutar este MiniReto.
+## Consultas soportadas
 
-## 🧪 Verificación del generador
+| Consulta | Algoritmo | Complejidad |
+|---|---|---|
+| Título exacto | Búsqueda lineal | O(n) |
+| Autor | Búsqueda lineal completa | O(n) |
+| Palabra en título | Búsqueda lineal completa | O(n) |
+| ISBN | Búsqueda binaria | O(log n) |
+| Copias de un ISBN | Binaria de primera posición y recorrido | O(log n + k) |
 
-Se comprobó la generación de 10.000 libros mediante un `Set`.
+La búsqueda binaria utiliza una copia del catálogo ordenada por ISBN.
 
-Resultados obtenidos:
+Las búsquedas por título, autor y palabra utilizan búsqueda lineal porque el catálogo no está ordenado por esos campos.
 
-| Verificación | Resultado |
-|---|---:|
-| Libros generados | 10.000 |
-| ISBN únicos | 10.000 |
-| ISBN repetidos | 0 |
-| Longitud de ISBN | 13 caracteres |
+## Generación de datos
 
-## 🔎 Consultas previstas
+El generador permite crear catálogos de diferentes tamaños:
 
-El catálogo servirá para implementar tres tipos de búsqueda:
+```javascript
+generarCatalogo(10000);
+```
 
-| Criterio | Resultado esperado |
-|---|---|
-| Título | Uno o varios libros. |
-| Autor | Uno o varios libros. |
-| ISBN | Un único libro. |
+También permite insertar copias adicionales de libros:
 
-Estas consultas serán desarrolladas en los próximos MiniRetos.
+```javascript
+generarCatalogo(10000, {
+    copiasDuplicadas: 5
+});
+```
 
-## 📝 Bitácora
+En este segundo caso se obtienen 10.005 registros: 10.000 originales y cinco copias adicionales.
 
-El proceso de desarrollo, las explicaciones algorítmicas, las decisiones técnicas, las pruebas y las conclusiones se encuentran documentados en `bitacora.md`.
+## Análisis de algoritmos
 
-## 📌 Estado del proyecto
+El proyecto permite estudiar y comparar:
 
-**MiniReto 1 — Completado**
+- Búsqueda lineal: O(n).
+- Búsqueda binaria: O(log n).
+- Búsqueda de todas las copias de un ISBN: O(log n + k).
 
-- [x] Estructura inicial del proyecto.
-- [x] Modelado de ocho libros.
-- [x] Generador de catálogos.
-- [x] ISBN únicos.
-- [x] Generación de 10.000 registros.
-- [x] Exploración y resumen del catálogo.
-- [x] Documentación inicial.
+La búsqueda binaria requiere que los datos estén previamente ordenados por el campo utilizado.
 
-## 🔮 Próxima etapa
+## Bitácora de desarrollo
 
-**MiniReto 2:** implementar las primeras consultas del catálogo utilizando algoritmos de búsqueda lineal.
+El archivo `bitacora.md` contiene el registro de los ejercicios, implementaciones, pruebas, trazas, análisis de complejidad y decisiones técnicas realizadas durante el proyecto.
+
+## Estado del proyecto
+
+**Versión actual: v0.1 — Buscador integrado.**
+
+La versión integra las búsquedas lineales y binarias y genera reportes de consultas.
+
+## Próxima etapa
+
+En el MiniReto 5 se implementarán algoritmos de ordenamiento propios, dejando de depender de `sort()` para ordenar el catálogo.
