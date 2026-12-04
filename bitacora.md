@@ -780,3 +780,109 @@ El estado inicial de los datos influye directamente en el rendimiento de los alg
 Selection Sort minimiza los intercambios, mientras que Insertion Sort es especialmente conveniente cuando los datos están casi ordenados. Bubble Sort optimizado presenta un buen mejor caso cuando el arreglo ya se encuentra ordenado.
 
 La elección de un algoritmo debe considerar tanto su complejidad como las características de los datos que necesita procesar.
+
+
+# Día 2 — MiniReto 7: Ordenamiento por múltiples criterios y estabilidad
+
+## Objetivo
+
+Implementar comparadores compuestos, ordenar el catálogo utilizando varios criterios y verificar experimentalmente la estabilidad de Bubble Sort, Selection Sort e Insertion Sort.
+
+## 1. Comparadores implementados
+
+### Comparación de textos
+
+Se implementó `compararTexto(a, b)`, utilizando `localeCompare` con la opción `sensitivity: "base"`.
+
+Esta configuración permite comparar textos ignorando diferencias entre mayúsculas, minúsculas y tildes.
+
+### Comparador compuesto
+
+Se implementó `porAutorYTitulo(a, b)`.
+
+El primer criterio es el autor. Cuando dos libros tienen el mismo autor, se comparan sus títulos alfabéticamente.
+
+### Orden descendente por préstamos
+
+Se implementó `porPrestamosDesc(a, b)`, que ordena los libros desde el mayor número de préstamos hasta el menor.
+
+### Función invertir
+
+Se implementó `invertir(comparar)`, que recibe un comparador y devuelve otro con el orden contrario.
+
+Ejemplo:
+
+`invertir(porAnio)`
+
+Permite ordenar los libros desde el año más reciente hasta el más antiguo sin crear un comparador nuevo.
+
+## 2. Ordenamiento por autor y título
+
+Los tres algoritmos se ejecutaron utilizando el comparador compuesto.
+
+Resultado esperado:
+
+| Posición | Autor | Título |
+|---:|---|---|
+| 1 | Laura Restrepo | Delirio |
+| 2 | Laura Restrepo | Dulce compañía |
+| 3 | Laura Restrepo | La novia oscura |
+| 4 | Mario Mendoza | Buda Blues |
+| 5 | Mario Mendoza | Cobro de sangre |
+
+Los tres algoritmos producen el mismo orden cuando utilizan el mismo comparador y ordenan correctamente.
+
+## 3. Experimento de estabilidad
+
+Se reprodujo el procedimiento del bibliotecario:
+
+1. Ordenar los libros por título.
+2. Ordenar el resultado por autor.
+
+### Resultados
+
+Bubble Sort e Insertion Sort conservan el orden relativo de los títulos cuando los autores son iguales.
+
+Selection Sort no garantiza esa propiedad, porque intercambiar el mínimo con el primer elemento puede modificar el orden relativo de otros registros.
+
+Con los cinco registros originales, Selection Sort puede producir accidentalmente el mismo orden final. Por esta razón se utilizó también un ejemplo reducido para evidenciar la inestabilidad.
+
+### Traza de Selection Sort
+
+Estado inicial, ordenado por título:
+
+`[Mario - Buda, Mario - Cobro, Laura - Delirio]`
+
+Primera pasada: se selecciona Laura y se intercambia con el primer elemento.
+
+`[Laura - Delirio, Mario - Cobro, Mario - Buda]`
+
+Se observa que los dos libros de Mario cambiaron su orden relativo.
+
+## 4. Definición de estabilidad
+
+Un algoritmo de ordenamiento es estable cuando conserva el orden relativo de los elementos que tienen el mismo valor según el criterio de comparación.
+
+### Ejemplo en la red de bibliotecas
+
+Si dos libros pertenecen al mismo autor y previamente estaban ordenados por título, un algoritmo estable debe conservar ese orden cuando se realiza una nueva ordenación únicamente por autor.
+
+Esto es importante cuando la biblioteca organiza inventarios por diferentes criterios sin querer perder el orden establecido previamente.
+
+## 5. Comparación de estabilidad
+
+| Algoritmo | Estabilidad |
+|---|---|
+| Bubble Sort | Estable |
+| Selection Sort | No estable en general |
+| Insertion Sort | Estable |
+
+## 6. Conclusión
+
+Los comparadores compuestos permiten ordenar los registros utilizando varios criterios de manera organizada.
+
+La estabilidad es una característica importante porque permite realizar ordenamientos sucesivos sin perder el orden relativo establecido anteriormente.
+
+Bubble Sort e Insertion Sort son estables en sus implementaciones actuales. Selection Sort, al utilizar intercambios directos, no garantiza estabilidad.
+
+También se implementó una función de orden superior para invertir cualquier comparador y reutilizar la lógica de ordenamiento.
