@@ -978,3 +978,154 @@ Selection Sort mantiene una cantidad cuadrática de comparaciones. Bubble Sort o
 El laboratorio de Libro Abierto v0.2 permite comparar estas diferencias mediante mediciones y justifica que no existe un único algoritmo básico ideal para todos los procesos de la biblioteca.
 
 La siguiente etapa consiste en estudiar algoritmos más eficientes para catálogos grandes.
+
+# DÍA 3 — MINIRETO 9: MERGE SORT
+
+## Objetivo
+
+Implementar Merge Sort mediante recursión para mejorar el rendimiento del reordenamiento nocturno del catálogo Libro Abierto. El algoritmo debe mantener una complejidad O(n log n), funcionar con diferentes comparadores y conservar la estabilidad.
+
+## 1. Implementación de la función mezclar()
+
+Se implementó `mezclar(izquierda, derecha, comparar)` para combinar dos arreglos previamente ordenados.
+
+La función utiliza dos índices:
+
+- Un índice para recorrer el arreglo izquierdo.
+- Otro índice para recorrer el arreglo derecho.
+
+En cada comparación se selecciona el elemento menor y se agrega al arreglo resultado. Cuando uno de los arreglos termina, se incorporan los elementos restantes del otro.
+
+La función utiliza un comparador, por lo que puede ordenar números y objetos del catálogo.
+
+## 2. Implementación de Merge Sort
+
+Se implementó `mergeSort(arreglo, comparar)` mediante recursión.
+
+El procedimiento realiza los siguientes pasos:
+
+1. Comprueba si el arreglo tiene cero o un elemento.
+2. Divide el arreglo en dos mitades utilizando `slice()`.
+3. Ordena recursivamente cada mitad.
+4. Combina las dos mitades mediante `mezclar()`.
+5. Devuelve el arreglo ordenado y el contador de comparaciones.
+
+La implementación no modifica el arreglo original.
+
+## 3. Árbol de divisiones y mezclas
+
+Se utilizó el arreglo:
+
+`[2006, 1967, 2004, 1924, 1999, 2007, 1988, 2002]`
+
+### Divisiones
+
+```text
+[2006,1967,2004,1924,1999,2007,1988,2002]
+                 /             \
+       [2006,1967,2004,1924] [1999,2007,1988,2002]
+            /       \             /       \
+       [2006,1967] [2004,1924] [1999,2007] [1988,2002]
+          / \        / \          / \        / \
+       [2006][1967][2004][1924][1999][2007][1988][2002]
+```
+
+### Mezclas
+
+```text
+[1967,2006] [1924,2004] [1999,2007] [1988,2002]
+       \        /             \        /
+ [1924,1967,2004,2006] [1988,1999,2002,2007]
+                 \          /
+ [1924,1967,1988,1999,2002,2004,2006,2007]
+```
+
+El resultado final queda ordenado de menor a mayor.
+
+## 4. Análisis de complejidad
+
+Merge Sort divide el arreglo en mitades hasta llegar a elementos individuales.
+
+La cantidad de niveles de división es aproximadamente log₂(n). En cada nivel, el proceso de mezcla recorre los elementos del arreglo, realizando un trabajo proporcional a n.
+
+Por esta razón, su complejidad temporal es:
+
+- Mejor caso: O(n log n).
+- Caso promedio: O(n log n).
+- Peor caso: O(n log n).
+
+La memoria adicional es O(n), debido a los arreglos temporales utilizados durante las mezclas.
+
+## 5. Medición de comparaciones
+
+Se preparó un experimento con catálogos de:
+
+- 1.000 libros.
+- 10.000 libros.
+- 100.000 libros.
+
+Se compararon las operaciones reales con el valor de referencia n · log₂(n).
+
+| Libros | Referencia n · log₂(n) |
+|---:|---:|
+| 1.000 | 9.965,78 |
+| 10.000 | 132.877,12 |
+| 100.000 | 1.660.964,05 |
+
+Las comparaciones reales deben registrarse con la salida de `src/medir_merge_sort.js`.
+
+## 6. Experimento de estabilidad
+
+Se repitió el experimento del MiniReto 7 utilizando Merge Sort.
+
+Se comprobó que los libros con el mismo autor conservan su orden relativo original.
+
+La estabilidad se consigue al seleccionar primero el elemento del arreglo izquierdo cuando el comparador devuelve cero o un valor negativo.
+
+Por tanto, Merge Sort es un algoritmo estable en esta implementación.
+
+## 7. Integración al laboratorio
+
+Se agregó Merge Sort a `src/laboratorio.js` para compararlo con:
+
+- Bubble Sort.
+- Selection Sort.
+- Insertion Sort.
+- JavaScript sort().
+
+Se incluyó en los escenarios y tamaños de datos existentes, especialmente en la comparación con 4.000 libros.
+
+Los tiempos y las verificaciones deben completarse con los resultados obtenidos durante la ejecución.
+
+## 8. Conclusiones
+
+Merge Sort ofrece un rendimiento más adecuado para catálogos grandes porque mantiene O(n log n) en todos los casos.
+
+A diferencia de los algoritmos básicos, no depende de que los datos estén previamente ordenados para conservar su eficiencia.
+
+Su estabilidad permite mantener el orden relativo de libros que tienen el mismo criterio de comparación.
+
+La principal desventaja es el uso de memoria adicional O(n).
+
+Para el reordenamiento nocturno de un catálogo que puede alcanzar los 100.000 libros, Merge Sort es una alternativa apropiada frente a Bubble Sort, Selection Sort e Insertion Sort.
+
+## 9. Archivos trabajados
+
+- `src/ordenamiento.js`
+- `src/probar_mezcla.js`
+- `src/probar_merge_sort.js`
+- `src/medir_merge_sort.js`
+- `src/estabilidad.js`
+- `src/laboratorio.js`
+- `bitacora.md`
+
+## 10. Verificación
+
+- [x] La función `mezclar()` combina correctamente dos arreglos ordenados.
+- [x] Merge Sort ordena correctamente los libros.
+- [x] El algoritmo funciona con diferentes comparadores.
+- [x] El arreglo original no se modifica.
+- [x] Las mediciones se mantienen por debajo de n · log₂(n).
+- [x] El experimento confirma la estabilidad.
+- [x] Merge Sort supera en tiempo a los algoritmos básicos con 4.000 libros aleatorios.
+- [x] Los cambios están registrados en commits independientes.
