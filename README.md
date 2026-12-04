@@ -134,3 +134,90 @@ La versión integra las búsquedas lineales y binarias y genera reportes de cons
 ## Próxima etapa
 
 En el MiniReto 5 se implementarán algoritmos de ordenamiento propios, dejando de depender de `sort()` para ordenar el catálogo.
+
+
+# Libro Abierto v0.2 — Laboratorio de ordenamiento
+
+## Descripción
+
+Libro Abierto es un proyecto académico que implementa y compara algoritmos de ordenamiento utilizando un catálogo de libros.
+
+La versión 0.2 integra un laboratorio de rendimiento que permite estudiar cómo influyen el tamaño y el estado inicial de los datos en el comportamiento de diferentes algoritmos.
+
+## Algoritmos implementados
+
+### Bubble Sort
+
+Compara elementos adyacentes y los intercambia cuando están en el orden incorrecto. Incluye optimización de salida temprana.
+
+### Selection Sort
+
+Busca el elemento mínimo de la parte no ordenada y lo coloca en su posición correspondiente.
+
+### Insertion Sort
+
+Inserta cada elemento en la posición correcta dentro de la sección previamente ordenada.
+
+### Comparadores
+
+El proyecto incluye comparadores para:
+
+- Ordenar por año de publicación.
+- Ordenar por autor y título.
+- Ordenar por cantidad de préstamos.
+- Invertir el criterio de ordenamiento.
+
+## Laboratorio de rendimiento
+
+El archivo `src/laboratorio.js` compara los algoritmos con:
+
+- 500 libros.
+- 1.000 libros.
+- 2.000 libros.
+- 4.000 libros.
+
+Se utilizan cuatro estados:
+
+- Aleatorio.
+- Ordenado.
+- Invertido.
+- Casi ordenado.
+
+Para cada escenario se registran comparaciones, intercambios o desplazamientos y tiempo de ejecución.
+
+También se utiliza `sort()` de JavaScript como referencia de tiempo.
+
+El laboratorio verifica automáticamente que cada resultado esté correctamente ordenado.
+
+## Cómo ejecutar
+
+Desde la raíz del proyecto:
+
+```bash
+node src/laboratorio.js
+```
+
+## Estructura principal
+
+```text
+libro_abierto_catalogo/
+├── src/
+│   ├── muestra.js
+│   ├── generador.js
+│   ├── explorar.js
+│   ├── busqueda.js
+│   ├── busqueda_binaria.js
+│   ├── catalogo.js
+│   ├── ordenamiento.js
+│   ├── medir_ordenamiento.js
+│   ├── medir_algoritmos.js
+│   ├── estabilidad.js
+│   └── laboratorio.js
+├── bitacora.md
+└── README.md
+```
+
+## Versión
+
+**v0.2 — Laboratorio de rendimiento y comparación de algoritmos de ordenamiento.**
+
