@@ -318,3 +318,47 @@ node src/laboratorio.js
 
 Quick Sort permite estudiar el rendimiento de los algoritmos de ordenamiento que trabajan mediante particiones. La variante de mediana de tres reduce el riesgo de un comportamiento desfavorable con datos ordenados o invertidos.
 
+## MiniReto 11 — Top-K y autocompletar
+
+Libro Abierto incorpora dos funcionalidades para mejorar las consultas del catálogo.
+
+### Top-K: libros más prestados
+
+Permite recuperar los libros con mayor cantidad de préstamos mediante dos estrategias:
+
+- **Merge Sort:** ordena una copia completa del catálogo y devuelve los primeros k libros. Complejidad O(n log n).
+- **Selección parcial:** localiza el máximo restante en cada pasada hasta completar k resultados. Complejidad O(k · n).
+
+La selección parcial puede convenir cuando k es pequeño. Merge Sort suele ser más conveniente cuando k representa una parte considerable del catálogo.
+
+### Autocompletar títulos
+
+Permite sugerir títulos mientras el usuario escribe un prefijo.
+
+La implementación utiliza:
+
+1. Normalización de textos para ignorar mayúsculas y tildes.
+2. Merge Sort para ordenar una copia del catálogo por título.
+3. Búsqueda binaria para encontrar el límite inferior del prefijo.
+4. `startsWith` para recuperar las coincidencias.
+
+**Complejidad:** O(log n + k), donde n es la cantidad de libros y k la cantidad de resultados recuperados.
+
+### Archivos
+
+| Archivo | Funcionalidad |
+|---|---|
+| `src/top_k.js` | Algoritmos Top-K |
+| `src/probar_top_k.js` | Pruebas Top-K |
+| `src/medir_top_k.js` | Comparación de rendimiento |
+| `src/autocompletar.js` | Búsqueda por prefijo |
+| `src/probar_autocompletar.js` | Pruebas de autocompletar |
+
+### Ejecución
+
+```bash
+node src/probar_top_k.js
+node src/medir_top_k.js
+node src/probar_autocompletar.js
+```
+
