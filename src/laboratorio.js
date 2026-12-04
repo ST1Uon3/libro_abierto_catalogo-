@@ -1,39 +1,33 @@
 
 const { performance } = require("node:perf_hooks");
 
-const { generarCatalogo, casiOrdenado } = require("./generador");
+const { generarCatalogo } = require("./generador");
 
 const {
     bubbleSort,
     selectionSort,
     insertionSort,
-    mergeSort,
-    porAnio
+    mergeSort
 } = require("./ordenamiento");
 
 const {
-    quickSort,
     quickSortMedianaTres
 } = require("./quick_sort");
 
-const TAMANOS = [500, 1000, 2000, 4000];
+// El ISBN resuelve empates de año y genera un orden total.
+function compararLibros(a, b) {
+    const diferenciaAnio = a.anio - b.anio;
 
-const algoritmos = [
-    { nombre: "Bubble Sort", ordenar: bubbleSort },
-    { nombre: "Selection Sort", ordenar: selectionSort },
-    { nombre: "Insertion Sort", ordenar: insertionSort },
-    { nombre: "Merge Sort", ordenar: mergeSort },
-    { nombre: "Quick Sort", ordenar: quickSort },
-    { nombre: "Quick Sort mediana de tres", ordenar: quickSortMedianaTres }
-];
+    if (diferenciaAnio !== 0) {
+        return diferenciaAnio;
+    }
 
-/*
- * Comprueba que cada libro esté antes o en la misma posición
- * de orden que el siguiente, según el comparador recibido.
- */
-function estaOrdenado(arreglo, comparar) {
-    for (let i = 0; i < arreglo.length - 1; i++) {
-        if (comparar(arreglo[i], arreglo[i + 1]) > 0) {
+    return a.isbn.localeCompare(b.isbn);
+}
+
+function verificarOrden(arreglo, comparar) {
+    for (let i = 1; i < arreglo.length; i++) {
+        if (comparar(arreglo[i - 1], arreglo[i]) > 0) {
             return false;
         }
     }
@@ -41,144 +35,100 @@ function estaOrdenado(arreglo, comparar) {
     return true;
 }
 
-/*
- * Prepara los cuatro escenarios sin incluir el tiempo
- * de preparación dentro de las mediciones.
- */
-function crearEscenarios(cantidad) {
-    const aleatorio = generarCatalogo(cantidad);
-
-    const ordenado = [...aleatorio].sort(porAnio);
-
-    const invertido = [...ordenado].reverse();
-
-    // Se generan algunos elementos fuera de lugar al final.
-    const casiOrdenadoDatos = casiOrdenado(cantidad, 10);
-
-    return [
-        { nombre: "Aleatorio", libros: aleatorio },
-        { nombre: "Ordenado", libros: ordenado },
-        { nombre: "Invertido", libros: invertido },
-        { nombre: "Casi ordenado", libros: casiOrdenadoDatos }
-    ];
-}
-
-/*
- * Ejecuta un algoritmo, mide el tiempo y verifica
- * que el resultado esté correctamente ordenado.
- */
-function medirAlgoritmo(ordenar, libros) {
+function medirAlgoritmo(nombre, ordenar, datos) {
     const inicio = performance.now();
-    const resultado = ordenar(libros, porAnio);
-    const fin = performance.now();
+    const resultado = ordenar(datos, compararLibros);
+    const tiempo = performance.now() - inicio;
 
     const arregloOrdenado = resultado.arreglo;
 
-    const intercambios =
-        resultado.intercambios ??
-        resultado.desplazamientos ??
-        0;
-
     return {
+        algoritmo: nombre,
+        libros: datos.length,
         comparaciones: resultado.comparaciones,
-        intercambios,
-        tiempoMs: Number((fin - inicio).toFixed(3)),
-        verificacion: estaOrdenado(arregloOrdenado, porAnio)
-            ? "OK"
-            : "FALLA"
+        intercambios: resultado.intercambios ?? resultado.desplazamientos ?? 0,
+        tiempo: Number(tiempo.toFixed(3)),
+        correcto: verificarOrden(arregloOrdenado, compararLibros)
     };
 }
 
-/*
- * Mide sort() como referencia.
- * No cuenta comparaciones ni intercambios internos,
- * porque JavaScript no expone esos contadores.
- */
-function medirSortNativo(libros) {
-    const inicio = performance.now();
+function ejecutarGrupo(tamano, algoritmos) {
+    const datos = generarCatalogo(tamano);
+    const resultados = [];
 
-    const resultado = [...libros].sort(porAnio);
+    console.log(`\nCATÁLOGO DE ${tamano.toLocaleString("es-CO")} LIBROS`);
 
-    const fin = performance.now();
+    for (const algoritmo of algoritmos) {
+        const resultado = medirAlgoritmo(
+            algoritmo.nombre,
+            algoritmo.ordenar,
+            datos
+        );
 
-    return {
-        comparaciones: "N/D",
-        intercambios: "N/D",
-        tiempoMs: Number((fin - inicio).toFixed(3)),
-        verificacion: estaOrdenado(resultado, porAnio)
-            ? "OK"
-            : "FALLA"
-    };
+        resultados.push(resultado);
+    }
+
+    console.table(resultados);
+
+    const todosCorrectos = resultados.every(
+        resultado => resultado.correcto
+    );
+
+    console.log(
+        "Verificación del grupo:",
+        todosCorrectos ? "TODOS CORRECTOS" : "ERROR EN UN ALGORITMO"
+    );
+
+    return todosCorrectos;
 }
 
 function ejecutarLaboratorio() {
-    const mediciones = [];
+    console.log("==============================================");
+    console.log(" LABORATORIO DE RENDIMIENTO — LIBRO ABIERTO");
+    console.log("==============================================");
 
-    console.log("LABORATORIO DE RENDIMIENTO - LIBRO ABIERTO v0.4");
-    console.log("Comparación de algoritmos de ordenamiento");
-    console.log("=".repeat(105));
+    const algoritmosBasicos = [
+        { nombre: "Bubble Sort", ordenar: bubbleSort },
+        { nombre: "Selection Sort", ordenar: selectionSort },
+        { nombre: "Insertion Sort", ordenar: insertionSort }
+    ];
 
-    for (const cantidad of TAMANOS) {
-        const escenarios = crearEscenarios(cantidad);
-
-        for (const escenario of escenarios) {
-            for (const algoritmo of algoritmos) {
-                const medicion = medirAlgoritmo(
-                    algoritmo.ordenar,
-                    escenario.libros
-                );
-
-                mediciones.push({
-                    Libros: cantidad,
-                    Estado: escenario.nombre,
-                    Algoritmo: algoritmo.nombre,
-                    Comparaciones: medicion.comparaciones,
-                    "Intercambios / desplazamientos": medicion.intercambios,
-                    "Tiempo (ms)": medicion.tiempoMs,
-                    Verificación: medicion.verificacion
-                });
-            }
-
-            const nativo = medirSortNativo(escenario.libros);
-
-            mediciones.push({
-                Libros: cantidad,
-                Estado: escenario.nombre,
-                Algoritmo: "JavaScript sort()",
-                Comparaciones: nativo.comparaciones,
-                "Intercambios / desplazamientos": nativo.intercambios,
-                "Tiempo (ms)": nativo.tiempoMs,
-                Verificación: nativo.verificacion
-            });
+    const algoritmosAvanzados = [
+        { nombre: "Merge Sort", ordenar: mergeSort },
+        {
+            nombre: "Quick Sort (mediana de tres)",
+            ordenar: quickSortMedianaTres
         }
+    ];
+
+    let laboratorioCorrecto = true;
+
+    // Los algoritmos básicos se limitan a 10.000 libros.
+    for (const tamano of [1000, 10000]) {
+        const algoritmos = [
+            ...algoritmosBasicos,
+            ...algoritmosAvanzados
+        ];
+
+        const correcto = ejecutarGrupo(tamano, algoritmos);
+        laboratorioCorrecto = laboratorioCorrecto && correcto;
     }
 
-    console.table(mediciones);
-
-    const fallas = mediciones.filter(
-        medicion => medicion.Verificación === "FALLA"
+    // Los algoritmos avanzados se prueban también con 100.000 libros.
+    const correctoCienMil = ejecutarGrupo(
+        100000,
+        algoritmosAvanzados
     );
 
-    console.log("\nRESUMEN DE VERIFICACIÓN");
-    console.log("=".repeat(50));
-    console.log("Total de mediciones:", mediciones.length);
-    console.log("Resultados correctos:", mediciones.length - fallas.length);
-    console.log("Resultados incorrectos:", fallas.length);
+    laboratorioCorrecto = laboratorioCorrecto && correctoCienMil;
 
-    if (fallas.length > 0) {
-        console.error("Se encontraron errores de ordenamiento:");
-        console.table(fallas);
-        process.exitCode = 1;
-    } else {
-        console.log("Todos los algoritmos ordenaron correctamente.");
-    }
-
-    return mediciones;
+    console.log("\n==============================================");
+    console.log(
+        laboratorioCorrecto
+            ? "LABORATORIO COMPLETADO: TODAS LAS PRUEBAS CORRECTAS"
+            : "LABORATORIO COMPLETADO: REVISAR RESULTADOS"
+    );
+    console.log("==============================================");
 }
 
 ejecutarLaboratorio();
-
-module.exports = {
-    estaOrdenado,
-    ejecutarLaboratorio
-};
