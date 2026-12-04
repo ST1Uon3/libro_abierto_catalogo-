@@ -176,3 +176,108 @@ Se registraron cambios independientes mediante commits convencionales:
 - `feat: agregar muestra inicial de libros`
 - `feat: implementar generador de catálogo con ISBN únicos`
 - `feat: implementar exploración y resumen del catálogo`
+
+
+# DÍA 1 — MINIRETO 2: BÚSQUEDA LINEAL
+
+## 1. Objetivo
+
+Implementar algoritmos de búsqueda lineal para localizar libros por título, autor y palabra contenida en el título. También se midió el número de comparaciones necesarias para encontrar un elemento en diferentes posiciones del catálogo.
+
+## 2. Implementación de las búsquedas
+
+Se creó el archivo `src/busqueda.js`, que contiene tres funciones:
+
+### 2.1. buscarPorTitulo(libros, titulo)
+
+Busca el primer libro cuyo título coincida exactamente con el texto recibido.
+
+Características:
+- Normaliza los textos mediante `trim()` y `toLowerCase()`.
+- Recorre el catálogo utilizando un ciclo `for`.
+- Cuenta las comparaciones realizadas.
+- Utiliza retorno temprano cuando encuentra una coincidencia.
+- Devuelve el libro encontrado y el número de comparaciones, o `null` si no existe.
+
+### 2.2. buscarPorAutor(libros, autor)
+
+Busca todos los libros correspondientes a un autor.
+
+Esta búsqueda siempre recorre el catálogo completo porque un autor puede tener varios libros registrados. Encontrar una coincidencia no garantiza que no existan más libros del mismo autor en las posiciones siguientes.
+
+Por esta razón, no se utiliza retorno temprano.
+
+### 2.3. buscarPorPalabra(libros, palabra)
+
+Busca todos los libros cuyos títulos contienen una palabra determinada.
+
+Se utiliza `includes()` únicamente sobre cadenas de texto normalizadas, nunca sobre el arreglo de libros.
+
+## 3. Medición de comparaciones
+
+Se creó `src/medir_busqueda.js` para comprobar el comportamiento de la búsqueda lineal con catálogos de diferentes tamaños.
+
+Se utilizaron títulos únicos en los datos de prueba para garantizar que cada búsqueda correspondiera exactamente a la posición evaluada.
+
+### 3.1. Resultados experimentales
+
+| Catálogo | Primer libro | Último libro | Medio | Inexistente |
+|---:|---:|---:|---:|---:|
+| 100 | 1 | 100 | 51 | 100 |
+| 1.000 | 1 | 1.000 | 501 | 1.000 |
+| 10.000 | 1 | 10.000 | 5.001 | 10.000 |
+
+### 3.2. Análisis de complejidad
+
+- Mejor caso: O(1). El elemento se encuentra en la primera posición.
+- Peor caso: O(n). El elemento está al final o no existe.
+- Caso promedio: O(n). En una búsqueda exitosa con posiciones igualmente probables, se realizan aproximadamente (n + 1) / 2 comparaciones.
+
+Aunque el promedio requiere aproximadamente la mitad de los elementos, el crecimiento del trabajo sigue siendo lineal.
+
+## 4. Traza de búsqueda de Delirio
+
+Se realizó una búsqueda del título "Delirio" en la muestra inicial de ocho libros.
+
+| Comparación | Libro examinado | Resultado |
+|---:|---|---|
+| 1 | Cien años de soledad | No coincide |
+| 2 | La vorágine | No coincide |
+| 3 | El olvido que seremos | No coincide |
+| 4 | Delirio | Coincidencia encontrada |
+
+Resultado: el libro fue encontrado en la cuarta comparación.
+
+El algoritmo se detuvo inmediatamente después de encontrar la coincidencia, demostrando el funcionamiento del retorno temprano.
+
+## 5. ¿Cuándo es necesaria la búsqueda lineal?
+
+La búsqueda lineal es una alternativa necesaria cuando se necesita recorrer una colección sin ordenar y no se dispone de índices o estructuras auxiliares que permitan localizar directamente los elementos.
+
+En nuestro catálogo, los libros no están ordenados por título ni por autor. Por tanto, no podemos aplicar directamente una búsqueda binaria sobre esos campos.
+
+También resulta útil cuando se necesita revisar todos los elementos para obtener varias coincidencias, como sucede en la búsqueda por autor.
+
+## 6. Decisiones técnicas
+
+- Se utilizó `for` para controlar explícitamente el recorrido.
+- Se evitó utilizar `find()`, `filter()`, `indexOf()` y búsquedas sobre arreglos mediante `includes()`.
+- Se normalizaron los textos para evitar diferencias por mayúsculas y espacios sobrantes.
+- Se utilizó retorno temprano únicamente cuando se necesitaba encontrar el primer resultado.
+- Se mantuvo el recorrido completo en las búsquedas que pueden devolver múltiples resultados.
+
+## 7. Conclusión
+
+La búsqueda lineal permite localizar elementos en colecciones no ordenadas mediante un recorrido secuencial.
+
+Las pruebas demostraron que el mejor caso requiere una sola comparación, mientras que el peor caso aumenta proporcionalmente al tamaño del catálogo.
+
+Esta implementación permite comprender el costo de una búsqueda antes de avanzar a técnicas más eficientes.
+
+## 8. Control de versiones
+
+Cambios realizados mediante commits independientes:
+
+- `feat: implementar búsquedas lineales del catálogo`
+- `feat: agregar medición de comparaciones de búsqueda`
+- `docs: documentar análisis y traza de búsqueda lineal`
