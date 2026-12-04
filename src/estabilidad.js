@@ -3,8 +3,8 @@ const {
     bubbleSort,
     selectionSort,
     insertionSort,
+    mergeSort,
     porAnio,
-    compararTexto,
     porAutorYTitulo,
     porPrestamosDesc,
     invertir
@@ -44,7 +44,14 @@ const libros = [
     }
 ];
 
-// Comparadores individuales para el experimento de dos pasos.
+// Comparador de textos en español.
+function compararTexto(a, b) {
+    return a.localeCompare(b, "es", {
+        sensitivity: "base"
+    });
+}
+
+// Comparadores individuales para el experimento de estabilidad.
 function porTitulo(a, b) {
     return compararTexto(a.titulo, b.titulo);
 }
@@ -53,21 +60,15 @@ function porAutor(a, b) {
     return compararTexto(a.autor, b.autor);
 }
 
+// Algoritmos que participarán en las pruebas.
 const algoritmos = [
-    {
-        nombre: "Bubble Sort",
-        ordenar: bubbleSort
-    },
-    {
-        nombre: "Selection Sort",
-        ordenar: selectionSort
-    },
-    {
-        nombre: "Insertion Sort",
-        ordenar: insertionSort
-    }
+    { nombre: "Bubble Sort", ordenar: bubbleSort },
+    { nombre: "Selection Sort", ordenar: selectionSort },
+    { nombre: "Insertion Sort", ordenar: insertionSort },
+    { nombre: "Merge Sort", ordenar: mergeSort }
 ];
 
+// Presenta los libros de manera organizada.
 function mostrarLibros(titulo, arreglo) {
     console.log(`\n${titulo}`);
     console.log("-".repeat(75));
@@ -79,20 +80,18 @@ function mostrarLibros(titulo, arreglo) {
     });
 }
 
-// Experimento 1: comparador compuesto.
+// Experimento 1: ordenar mediante un comparador compuesto.
 console.log("\nEXPERIMENTO 1: AUTOR Y TÍTULO");
 console.log("=".repeat(75));
 
 for (const algoritmo of algoritmos) {
     const resultado = algoritmo.ordenar(libros, porAutorYTitulo);
 
-    mostrarLibros(
-        algoritmo.nombre,
-        resultado.arreglo
-    );
+    mostrarLibros(algoritmo.nombre, resultado.arreglo);
 }
 
-// Experimento 2: ordenar primero por título y luego por autor.
+// Experimento 2: ordenar primero por título y después por autor.
+// Permite observar si los algoritmos conservan el orden relativo.
 console.log("\n\nEXPERIMENTO 2: ESTABILIDAD");
 console.log("=".repeat(75));
 
@@ -113,12 +112,23 @@ for (const algoritmo of algoritmos) {
     );
 }
 
-// Experimento 3: ejemplo mínimo que evidencia la inestabilidad
-// del Selection Sort convencional basado en intercambios.
+// Experimento 3: demostrar la inestabilidad de Selection Sort.
 const ejemploInestabilidad = [
-    { autor: "Mario Mendoza", titulo: "Buda Blues" },
-    { autor: "Mario Mendoza", titulo: "Cobro de sangre" },
-    { autor: "Laura Restrepo", titulo: "Delirio" }
+    {
+        autor: "Mario Mendoza",
+        titulo: "Buda Blues",
+        anio: 2009
+    },
+    {
+        autor: "Mario Mendoza",
+        titulo: "Cobro de sangre",
+        anio: 2004
+    },
+    {
+        autor: "Laura Restrepo",
+        titulo: "Delirio",
+        anio: 2004
+    }
 ];
 
 const ejemploPorTitulo = bubbleSort(
@@ -137,7 +147,7 @@ console.log("=".repeat(75));
 mostrarLibros("Antes de ordenar por autor", ejemploPorTitulo);
 mostrarLibros("Después de Selection Sort por autor", ejemploSelection);
 
-// Experimento 4: comparador descendente por año.
+// Experimento 4: ordenar los libros por año descendente.
 console.log("\n\nEXPERIMENTO 4: AÑO DESCENDENTE");
 console.log("=".repeat(75));
 
@@ -151,7 +161,7 @@ console.log(
     descendente.arreglo.map(libro => libro.anio)
 );
 
-// Experimento 5: préstamos de mayor a menor.
+// Experimento 5: ordenar por cantidad de préstamos descendente.
 console.log("\n\nEXPERIMENTO 5: PRÉSTAMOS DESCENDENTES");
 console.log("=".repeat(75));
 
@@ -163,4 +173,23 @@ const porPrestamos = insertionSort(
 mostrarLibros(
     "Libros ordenados por préstamos",
     porPrestamos.arreglo
+);
+
+// Experimento 6: comprobar específicamente la estabilidad de Merge Sort.
+console.log("\n\nEXPERIMENTO 6: ESTABILIDAD DE MERGE SORT");
+console.log("=".repeat(75));
+
+const mergePorTitulo = mergeSort(
+    libros,
+    porTitulo
+).arreglo;
+
+const mergePorAutor = mergeSort(
+    mergePorTitulo,
+    porAutor
+).arreglo;
+
+mostrarLibros(
+    "Merge Sort: primero por título y después por autor",
+    mergePorAutor
 );
