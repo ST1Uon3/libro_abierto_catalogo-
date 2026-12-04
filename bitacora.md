@@ -445,3 +445,135 @@ Cambios registrados mediante commits independientes:
 - `feat: comparar rendimiento de búsquedas lineal y binaria`
 - `docs: documentar búsqueda binaria y análisis de rendimiento`
 
+
+# DÍA 1 — MINIRETO 4: INTEGRACIÓN DEL BUSCADOR LIBRO ABIERTO v0.1
+
+## 1. Objetivo
+
+Integrar las búsquedas lineales y binarias desarrolladas en los MiniRetos anteriores en un buscador funcional.
+
+El sistema genera un catálogo de 10.000 libros, prepara una copia ordenada por ISBN y permite realizar consultas por título, autor, palabra e ISBN.
+
+También se implementó el manejo de ejemplares duplicados del mismo ISBN, simulando registros de libros distribuidos en distintas sedes.
+
+## 2. Generación de copias adicionales
+
+Se modificó `src/generador.js` para permitir recibir una segunda opción:
+
+`generarCatalogo(n, { copiasDuplicadas })`
+
+Esta opción permite insertar copias adicionales de libros existentes.
+
+Las copias conservan el ISBN original y pueden estar asociadas a distintas sedes.
+
+Se mantuvo la generación de ISBN únicos como comportamiento predeterminado.
+
+Para el buscador v0.1 se generan 10.000 libros originales y cinco copias adicionales, obteniendo 10.005 registros.
+
+## 3. Búsqueda de la primera posición de un ISBN
+
+Se agregó `primeraPosicionIsbn(librosOrdenados, isbn)` en `src/busqueda_binaria.js`.
+
+Esta función utiliza búsqueda binaria, pero cuando encuentra una coincidencia no termina inmediatamente.
+
+En lugar de eso, continúa buscando hacia la izquierda para identificar la primera posición donde aparece el ISBN.
+
+Después se utiliza `buscarCopiasPorIsbn()` para recorrer hacia la derecha y recuperar todos los ejemplares consecutivos.
+
+### 3.1. Complejidad
+
+- Localización de la primera posición: O(log n).
+- Recorrido de las copias consecutivas: O(k).
+- Complejidad total: O(log n + k).
+
+Donde `n` es el tamaño del catálogo y `k` es el número de copias encontradas.
+
+## 4. Integración del catálogo
+
+Se creó `src/catalogo.js` como punto de entrada del buscador.
+
+Este archivo integra:
+
+- Generador de libros.
+- Búsqueda por título.
+- Búsqueda por autor.
+- Búsqueda por palabra.
+- Búsqueda binaria iterativa.
+- Búsqueda binaria recursiva.
+- Búsqueda de primera posición de un ISBN.
+- Recuperación de copias repetidas.
+
+El catálogo conserva el arreglo original y crea una copia ordenada por ISBN para las consultas binarias.
+
+## 5. Reporte de consultas
+
+El buscador genera un reporte con los siguientes campos:
+
+- Consulta realizada.
+- Algoritmo utilizado.
+- Resultado obtenido.
+- Número de comparaciones.
+
+Las búsquedas por autor y palabra recorren todo el catálogo porque pueden devolver múltiples coincidencias.
+
+La búsqueda por título utiliza retorno temprano.
+
+Las búsquedas por ISBN utilizan búsqueda binaria sobre la copia ordenada.
+
+## 6. Tabla de decisión de algoritmos
+
+| Tipo de consulta | ¿Datos ordenados por ese campo? | Algoritmo elegido | Complejidad |
+|---|---|---|---|
+| Título exacto | No | Búsqueda lineal | O(n) |
+| Autor | No | Búsqueda lineal completa | O(n) |
+| Palabra en título | No | Búsqueda lineal completa | O(n) |
+| ISBN | Sí | Búsqueda binaria | O(log n) |
+| Todas las copias de un ISBN | Sí | Binaria de primera posición y recorrido consecutivo | O(log n + k) |
+
+La elección depende de la organización de los datos y del resultado esperado.
+
+No se puede aplicar búsqueda binaria directamente por título o autor porque el catálogo no está ordenado por esos campos.
+
+Para ISBN sí existe una copia ordenada, por lo que es posible aprovechar la búsqueda binaria.
+
+## 7. Pruebas realizadas
+
+Se realizaron las siguientes comprobaciones:
+
+- Generación de 10.000 libros.
+- Inserción de cinco copias adicionales.
+- Conservación del ISBN en los ejemplares duplicados.
+- Ordenamiento de una copia del catálogo.
+- Búsqueda de ejemplares repetidos.
+- Búsqueda por título, autor, palabra e ISBN.
+- Comparación de las implementaciones iterativa y recursiva.
+- Ejecución del reporte de consultas.
+- Verificación de sintaxis de los archivos.
+
+## 8. README y documentación
+
+Se actualizó `README.md` para presentar Libro Abierto como un buscador de catálogo en su versión 0.1.
+
+Se documentaron las funcionalidades, la estructura del proyecto, los comandos de ejecución y los tipos de consulta soportados.
+
+## 9. Conclusión
+
+El MiniReto 4 permitió integrar las estructuras y algoritmos desarrollados durante el Día 1.
+
+El sistema ahora selecciona la estrategia de búsqueda de acuerdo con el campo consultado y la organización de los datos.
+
+La búsqueda binaria permite localizar ISBN eficientemente, mientras que la búsqueda lineal sigue siendo apropiada para campos que no están ordenados y consultas que requieren múltiples coincidencias.
+
+El manejo de ISBN repetidos permite representar ejemplares de un mismo libro registrados en distintas sedes.
+
+## 10. Control de versiones
+
+Cambios registrados mediante commits independientes:
+
+- `feat: permitir copias duplicadas en el generador`
+- `feat: localizar primera posición y copias de un ISBN`
+- `feat: integrar buscador Libro Abierto v0.1`
+- `docs: documentar integración del buscador v0.1`
+- `docs: actualizar README del catálogo Libro Abierto v0.1`
+
+
