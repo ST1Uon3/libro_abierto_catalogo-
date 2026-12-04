@@ -7,6 +7,7 @@ const {
     bubbleSort,
     selectionSort,
     insertionSort,
+    mergeSort,
     porAnio
 } = require("./ordenamiento");
 
@@ -15,7 +16,8 @@ const TAMANOS = [500, 1000, 2000, 4000];
 const algoritmos = [
     { nombre: "Bubble Sort", ordenar: bubbleSort },
     { nombre: "Selection Sort", ordenar: selectionSort },
-    { nombre: "Insertion Sort", ordenar: insertionSort }
+    { nombre: "Insertion Sort", ordenar: insertionSort },
+    { nombre: "Merge Sort", ordenar: mergeSort }
 ];
 
 /*
@@ -105,7 +107,7 @@ function medirSortNativo(libros) {
 function ejecutarLaboratorio() {
     const mediciones = [];
 
-    console.log("LABORATORIO DE RENDIMIENTO - LIBRO ABIERTO v0.2");
+    console.log("LABORATORIO DE RENDIMIENTO - LIBRO ABIERTO v0.3");
     console.log("Comparación de algoritmos de ordenamiento");
     console.log("=".repeat(105));
 
