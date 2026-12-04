@@ -577,3 +577,104 @@ Cambios registrados mediante commits independientes:
 - `docs: actualizar README del catálogo Libro Abierto v0.1`
 
 
+# Día 2 — MiniReto 5: Bubble Sort
+
+## Actividad realizada
+
+Se implementó el algoritmo Bubble Sort para ordenar los libros del catálogo de Libro Abierto según su año de publicación, desde el más antiguo hasta el más reciente.
+
+Se desarrollaron dos versiones: una original y otra optimizada mediante una condición de salida temprana.
+
+## Procedimiento desarrollado
+
+### 1. Implementación del algoritmo
+
+Se creó el archivo `src/ordenamiento.js`, que contiene:
+
+- `bubbleSort(arreglo, comparar)`: ordena una copia del arreglo y aplica salida temprana.
+- `bubbleSortOriginal(arreglo, comparar)`: realiza todas las pasadas sin optimización.
+- `porAnio(a, b)`: compara dos libros utilizando su año de publicación.
+
+Se utilizó una copia mediante el operador spread (`[...arreglo]`) para conservar intacto el catálogo original.
+
+Los intercambios se realizaron mediante desestructuración.
+
+### 2. Traza de las dos primeras pasadas
+
+Años iniciales:
+
+`1967, 1924, 2006, 2004, 1999, 2007, 1988, 2002`
+
+#### Primera pasada
+
+Se realizaron 7 comparaciones y 5 intercambios.
+
+Resultado:
+
+`1924, 1967, 2004, 1999, 2006, 1988, 2002, 2007`
+
+#### Segunda pasada
+
+Se realizaron 6 comparaciones y 3 intercambios.
+
+Resultado:
+
+`1924, 1967, 1999, 2004, 1988, 2002, 2006, 2007`
+
+La traza demuestra cómo los elementos mayores se desplazan progresivamente hacia el final del arreglo.
+
+### 3. Optimización de salida temprana
+
+Se agregó una variable llamada `huboIntercambios`.
+
+Al comenzar cada pasada se inicializa en `false`. Si ocurre un intercambio, cambia a `true`.
+
+Cuando termina una pasada sin intercambios, el algoritmo concluye que el arreglo ya está ordenado y termina anticipadamente.
+
+### 4. Tabla de mediciones
+
+Se utilizaron 1.000 libros en tres estados diferentes.
+
+| Estado | Versión | Comparaciones | Intercambios |
+|---|---|---:|---:|
+| Aleatorio | Original | [Completar] | [Completar] |
+| Aleatorio | Optimizada | [Completar] | [Completar] |
+| Ordenado | Original | 499.500 | 0 |
+| Ordenado | Optimizada | 999 | 0 |
+| Invertido | Original | 499.500 | 499.500 |
+| Invertido | Optimizada | 499.500 | 499.500 |
+
+### 5. Análisis de complejidad
+
+#### Mejor caso
+
+La versión optimizada presenta su mejor comportamiento cuando el arreglo ya está ordenado.
+
+Realiza una sola pasada con `n - 1` comparaciones y ningún intercambio.
+
+Su complejidad es O(n).
+
+#### Peor caso
+
+Cuando los elementos están en orden inverso, se necesitan múltiples pasadas y una gran cantidad de intercambios.
+
+La complejidad es O(n²).
+
+#### Comparación
+
+La optimización permite reducir considerablemente el trabajo cuando los datos ya están ordenados.
+
+Sin embargo, en el peor caso la optimización no evita las comparaciones ni los intercambios necesarios.
+
+La versión original mantiene un comportamiento O(n²), incluso cuando recibe un arreglo ordenado.
+
+## Aprendizaje obtenido
+
+Comprendí que Bubble Sort compara elementos adyacentes y los intercambia cuando están en el orden incorrecto.
+
+También aprendí que una optimización sencilla puede cambiar el mejor caso de un algoritmo de O(n²) a O(n), sin modificar su complejidad en el peor caso.
+
+Finalmente, comprobé que el estado inicial de los datos influye directamente en el trabajo que realiza un algoritmo de ordenamiento.
+
+
+
