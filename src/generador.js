@@ -32,7 +32,8 @@ function generarISBN() {
  * El Set evita insertar identificadores repetidos y permite
  * mantener la unicidad del ISBN durante la generación.
  */
-function generarCatalogo(n) {
+function generarCatalogo(n, opciones = {}) {
+    const { copiasDuplicadas = 0 } = opciones;
     if (!Number.isSafeInteger(n) || n < 0) {
         throw new Error("La cantidad debe ser un entero no negativo.");
     }
@@ -97,6 +98,8 @@ function generarCatalogo(n) {
         const libro = {
             isbn: isbn,
 
+            sede: "Sede " + (numeroAleatorio(3) + 1),
+
             titulo:
                 palabras[numeroAleatorio(palabras.length)] +
                 " " +
@@ -115,7 +118,28 @@ function generarCatalogo(n) {
         catalogo.push(libro);
     }
 
-    return catalogo;
+    /*
+ * Insertamos copias de libros existentes para simular ejemplares
+ * del mismo ISBN registrados en distintas sedes.
+ * Las copias conservan el ISBN original.
+ */
+if (
+    !Number.isSafeInteger(copiasDuplicadas) ||
+    copiasDuplicadas < 0
+) {
+    throw new Error("La cantidad de copias duplicadas debe ser un entero no negativo.");
+}
+
+for (let i = 0; i < copiasDuplicadas; i++) {
+    const indice = i % catalogo.length;
+    const copia = { ...catalogo[indice] };
+
+    copia.sede = "Sede " + ((i % 3) + 1);
+
+    catalogo.push(copia);
+}
+
+return catalogo;
 }
 
 module.exports = { generarCatalogo };
