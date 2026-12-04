@@ -11,13 +11,20 @@ const {
     porAnio
 } = require("./ordenamiento");
 
+const {
+    quickSort,
+    quickSortMedianaTres
+} = require("./quick_sort");
+
 const TAMANOS = [500, 1000, 2000, 4000];
 
 const algoritmos = [
     { nombre: "Bubble Sort", ordenar: bubbleSort },
     { nombre: "Selection Sort", ordenar: selectionSort },
     { nombre: "Insertion Sort", ordenar: insertionSort },
-    { nombre: "Merge Sort", ordenar: mergeSort }
+    { nombre: "Merge Sort", ordenar: mergeSort },
+    { nombre: "Quick Sort", ordenar: quickSort },
+    { nombre: "Quick Sort mediana de tres", ordenar: quickSortMedianaTres }
 ];
 
 /*
@@ -107,7 +114,7 @@ function medirSortNativo(libros) {
 function ejecutarLaboratorio() {
     const mediciones = [];
 
-    console.log("LABORATORIO DE RENDIMIENTO - LIBRO ABIERTO v0.3");
+    console.log("LABORATORIO DE RENDIMIENTO - LIBRO ABIERTO v0.4");
     console.log("Comparación de algoritmos de ordenamiento");
     console.log("=".repeat(105));
 
