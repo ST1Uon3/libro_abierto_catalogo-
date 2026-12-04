@@ -1418,6 +1418,24 @@ También se verificó la normalización de mayúsculas y tildes.
 | `src/autocompletar.js` | Normalización, ordenamiento y búsqueda por prefijo |
 | `src/probar_autocompletar.js` | Pruebas de los cuatro escenarios de autocompletar |
 
+## Resultados reales de rendimiento — Top-K
+
+Se realizaron pruebas con un catálogo de 10.000 libros para comparar el ordenamiento completo mediante Merge Sort y la selección parcial.
+
+| Cantidad solicitada (k) | Merge Sort | Selección parcial |
+|---:|---:|---:|
+| 10 | 5.616 ms | 0.993 ms |
+| 5.000 | 2.498 ms | 60.389 ms |
+
+### Análisis
+
+- Para k = 10, la selección parcial fue más rápida, con un tiempo de 0.993 ms.
+- Para k = 5.000, Merge Sort fue más rápido, con un tiempo de 2.498 ms frente a 60.389 ms.
+
+Los resultados respaldan el análisis teórico: la selección parcial resulta conveniente cuando k es pequeño, mientras que Merge Sort es más eficiente cuando se necesita una proporción considerable del catálogo.
+
+**Verificación:** ambas implementaciones produjeron resultados correctos en los dos escenarios.
+
 ## 6. Verificación de requisitos
 
 - [x] Implementar Top-K mediante Merge Sort.
