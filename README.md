@@ -281,3 +281,40 @@ Su rendimiento O(n log n) permite trabajar con cantidades grandes de libros sin 
 
 Su estabilidad también permite conservar el orden relativo de los libros que comparten un criterio de ordenamiento.
 
+## Quick Sort — Libro Abierto v0.4
+
+Se implementaron dos variantes de Quick Sort utilizando partición de Lomuto:
+
+### Quick Sort con pivote fijo
+
+- Selecciona el último elemento como pivote.
+- Reorganiza el arreglo mediante particiones en el lugar.
+- Puede alcanzar O(n²) cuando las particiones son muy desequilibradas.
+
+### Quick Sort con mediana de tres
+
+- Selecciona el pivote entre el primer elemento, el central y el último.
+- Reduce el riesgo de particiones desequilibradas con datos ordenados e invertidos.
+- Conserva O(n²) como complejidad del peor caso teórico.
+
+### Complejidades
+
+| Algoritmo | Mejor caso | Promedio | Peor caso | Estable |
+|---|---|---|---|---|
+| Merge Sort | O(n log n) | O(n log n) | O(n log n) | Sí |
+| Quick Sort | O(n log n) | O(n log n) | O(n²) | No |
+| Quick Sort mediana de tres | O(n log n) | O(n log n) | O(n²) | No |
+
+### Ejecución de pruebas
+
+```bash
+node src/probar_quick_sort.js
+node src/medir_quick_sort.js
+node src/estabilidad_quick_sort.js
+node src/laboratorio.js
+```
+
+### Aplicación
+
+Quick Sort permite estudiar el rendimiento de los algoritmos de ordenamiento que trabajan mediante particiones. La variante de mediana de tres reduce el riesgo de un comportamiento desfavorable con datos ordenados o invertidos.
+
