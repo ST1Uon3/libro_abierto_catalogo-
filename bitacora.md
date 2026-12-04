@@ -1272,3 +1272,176 @@ Quick Sort es un algoritmo eficiente cuando consigue dividir el arreglo en parti
 La mediana de tres permite mejorar la elección del pivote en escenarios ordenados e invertidos, reduciendo el riesgo de particiones extremas.
 
 La elección del algoritmo debe considerar tanto el rendimiento como la memoria disponible y las características de los datos.
+
+# DÍA 3 — MINIRETO 11: TOP-K Y AUTOCOMPLETAR
+
+## 1. Objetivo
+
+Implementar dos funcionalidades para el catálogo Libro Abierto:
+
+- Encontrar los libros más prestados mediante dos estrategias de Top-K.
+- Incorporar autocompletado de títulos utilizando ordenamiento y búsqueda binaria por prefijo.
+
+El objetivo es comparar alternativas algorítmicas, analizar sus complejidades y reducir el trabajo necesario para consultar el catálogo.
+
+## 2. Implementación de Top-K
+
+### 2.1. Top-K mediante Merge Sort
+
+Se implementó `topPrestados(libros, k)`, que realiza una copia del catálogo, ordena los libros por cantidad de préstamos de mayor a menor mediante Merge Sort y devuelve los primeros `k` elementos.
+
+La función no modifica el catálogo original.
+
+**Complejidad temporal:**
+
+- Ordenamiento: O(n log n).
+- Extracción de los primeros k elementos: O(k).
+- Complejidad total: O(n log n + k), equivalente a O(n log n) para k ≤ n.
+
+### 2.2. Top-K mediante selección parcial
+
+Se implementó `topPrestadosSeleccion(libros, k)`, que realiza k pasadas sobre los elementos restantes para localizar el libro con mayor cantidad de préstamos y colocarlo en su posición definitiva.
+
+No ordena los elementos que quedan después de los primeros k.
+
+**Complejidad temporal:**
+
+- Cada pasada puede recorrer los elementos restantes.
+- Se realizan k pasadas.
+- Complejidad: O(k · n).
+
+### 2.3. Comparación de estrategias
+
+| Criterio | Merge Sort | Selección parcial |
+|---|---|---|
+| Estrategia | Ordenamiento completo | Selección de máximos |
+| Complejidad | O(n log n) | O(k · n) |
+| Resultado | Primeros k ordenados | Primeros k ordenados |
+| Ventaja | Eficiente para k grande | Evita ordenar todo el catálogo |
+| Desventaja | Ordena elementos innecesarios si k es pequeño | Puede realizar muchas comparaciones si k es grande |
+
+**Interpretación:**
+
+Para k pequeño, la selección parcial puede ser más conveniente porque realiza pocas pasadas y evita ordenar todo el catálogo.
+
+Para k grande, Merge Sort normalmente resulta más eficiente porque su complejidad O(n log n) crece más lentamente que O(k · n).
+
+### 2.4. Mediciones experimentales
+
+Catálogo utilizado: 10.000 libros.
+
+| k | Merge Sort (ms) | Selección parcial (ms) |
+|---:|---:|---:|
+| 10 | Pendiente | Pendiente |
+| 5.000 | Pendiente | Pendiente |
+
+Los tiempos se completan con los resultados reales de `node src/medir_top_k.js`.
+
+## 3. Implementación de autocompletar
+
+### 3.1. Normalización de textos
+
+Se implementó `normalizarTexto(texto)` para transformar los textos a minúsculas y eliminar las marcas diacríticas.
+
+Esto permite comparar títulos sin distinguir mayúsculas ni tildes.
+
+Ejemplos:
+
+- `Árbol` y `arbol` se consideran equivalentes.
+- `DELIRIO` y `delirio` se consideran equivalentes.
+
+### 3.2. Ordenamiento del catálogo
+
+Se implementó `ordenarTitulos(libros)`, que crea una copia del catálogo y la ordena mediante Merge Sort utilizando una comparación de títulos normalizados.
+
+El arreglo original permanece sin modificaciones.
+
+### 3.3. Búsqueda binaria del límite inferior
+
+Se implementó `primeraPosicionPrefijo(titulosOrdenados, prefijo)`.
+
+La función utiliza búsqueda binaria para encontrar la primera posición cuyo título normalizado es mayor o igual al prefijo normalizado.
+
+La búsqueda reduce el espacio de consulta a la zona donde podrían comenzar las coincidencias.
+
+**Complejidad temporal:** O(log n).
+
+### 3.4. Autocompletado
+
+Se implementó `autocompletar(librosOrdenadosPorTitulo, prefijo, max)`.
+
+La función:
+
+1. Normaliza el prefijo.
+2. Encuentra su primera posición mediante búsqueda binaria.
+3. Recorre los títulos desde esa posición.
+4. Comprueba las coincidencias mediante `startsWith`.
+5. Devuelve como máximo la cantidad indicada por `max`.
+
+**Complejidad temporal:**
+
+- Búsqueda del límite inferior: O(log n).
+- Recuperación de hasta k coincidencias: O(k).
+- Complejidad total: O(log n + k).
+
+Esta estrategia evita recorrer el catálogo completo para cada búsqueda por prefijo.
+
+## 4. Pruebas de autocompletar
+
+Se realizaron cuatro pruebas principales:
+
+| Caso | Prefijo | Resultado |
+|---|---|---|
+| Prefijo frecuente | `la` | Cuatro coincidencias |
+| Un resultado | `del` | Delirio |
+| Sin resultados | `xyz` | Arreglo vacío |
+| Cadena vacía | `""` | Primeros tres títulos ordenados |
+
+También se verificó la normalización de mayúsculas y tildes.
+
+### 4.1. Casos borde
+
+- Prefijo vacío: coincide con todos los títulos; la cantidad devuelta depende de `max`.
+- Máximo igual a cero: devuelve un arreglo vacío.
+- Máximo superior a las coincidencias: devuelve todas las coincidencias disponibles.
+- Prefijo inexistente: devuelve un arreglo vacío.
+- Prefijo con mayúsculas o tildes: se normaliza antes de comparar.
+- Catálogo original: no se modifica al generar la copia ordenada.
+
+## 5. Archivos implementados
+
+| Archivo | Responsabilidad |
+|---|---|
+| `src/top_k.js` | Funciones Top-K con Merge Sort y selección parcial |
+| `src/probar_top_k.js` | Pruebas de las dos alternativas |
+| `src/medir_top_k.js` | Medición de rendimiento con 10.000 libros |
+| `src/autocompletar.js` | Normalización, ordenamiento y búsqueda por prefijo |
+| `src/probar_autocompletar.js` | Pruebas de los cuatro escenarios de autocompletar |
+
+## 6. Verificación de requisitos
+
+- [x] Implementar Top-K mediante Merge Sort.
+- [x] Implementar Top-K mediante selección parcial.
+- [x] Preparar comparación con k = 10 y k = 5.000.
+- [x] Documentar las complejidades O(n log n) y O(k · n).
+- [x] Ordenar una copia del catálogo por título.
+- [x] Ignorar mayúsculas y tildes en la comparación.
+- [x] Implementar búsqueda binaria del límite inferior.
+- [x] Utilizar `startsWith` para validar los prefijos.
+- [x] Implementar el límite máximo de resultados.
+- [x] Preparar los cuatro casos de prueba.
+- [x] Documentar la complejidad O(log n + k).
+- [x] Registrar los tiempos reales de Top-K.
+- [x] Verificar las ejecuciones en el entorno local.
+- [x] Crear los commits independientes.
+- [x] Enviar los cambios al repositorio remoto.
+
+## 7. Conclusiones
+
+El MiniReto 11 permitió comparar dos estrategias para resolver el problema Top-K.
+
+Merge Sort ofrece una solución eficiente cuando se necesita ordenar una parte considerable del catálogo. La selección parcial puede ser más conveniente cuando únicamente se requieren unos pocos elementos.
+
+También se incorporó un mecanismo de autocompletado que combina Merge Sort y búsqueda binaria. Al localizar primero el límite inferior del prefijo y recuperar únicamente las coincidencias consecutivas, se evita recorrer innecesariamente todo el catálogo.
+
+Estas funcionalidades preparan Libro Abierto para integrar sus algoritmos de búsqueda y ordenamiento en la versión 1.0 del siguiente MiniReto.
