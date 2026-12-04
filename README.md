@@ -221,3 +221,63 @@ libro_abierto_catalogo/
 
 **v0.2 — Laboratorio de rendimiento y comparación de algoritmos de ordenamiento.**
 
+## Libro Abierto v0.3 — Merge Sort
+
+### Descripción
+
+La versión 0.3 incorpora Merge Sort, un algoritmo de ordenamiento recursivo que permite procesar catálogos grandes con complejidad temporal O(n log n).
+
+### Características nuevas
+
+- Implementación recursiva de Merge Sort.
+- Función `mezclar()` para combinar arreglos ordenados.
+- Compatibilidad con comparadores personalizados.
+- Estabilidad al ordenar libros con valores iguales.
+- Contador de comparaciones.
+- Medición con 1.000, 10.000 y 100.000 libros.
+- Integración con el laboratorio de rendimiento.
+
+### Complejidad
+
+| Característica | Complejidad |
+|---|---|
+| Mejor caso | O(n log n) |
+| Caso promedio | O(n log n) |
+| Peor caso | O(n log n) |
+| Memoria adicional | O(n) |
+| Estabilidad | Sí |
+
+### Ejecución
+
+Probar la función de mezcla:
+
+```bash
+node src/probar_mezcla.js
+```
+
+Probar Merge Sort:
+
+```bash
+node src/probar_merge_sort.js
+```
+
+Medir comparaciones:
+
+```bash
+node src/medir_merge_sort.js
+```
+
+Ejecutar el laboratorio completo:
+
+```bash
+node src/laboratorio.js
+```
+
+### Aplicación en Libro Abierto
+
+Merge Sort se incorpora como alternativa para el reordenamiento nocturno del catálogo completo.
+
+Su rendimiento O(n log n) permite trabajar con cantidades grandes de libros sin depender del estado inicial de los datos.
+
+Su estabilidad también permite conservar el orden relativo de los libros que comparten un criterio de ordenamiento.
+
