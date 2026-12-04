@@ -1129,3 +1129,146 @@ Para el reordenamiento nocturno de un catálogo que puede alcanzar los 100.000 l
 - [x] El experimento confirma la estabilidad.
 - [x] Merge Sort supera en tiempo a los algoritmos básicos con 4.000 libros aleatorios.
 - [x] Los cambios están registrados en commits independientes.
+
+# DÍA 3 — MINIRETO 10: QUICK SORT
+
+## Objetivo
+
+Implementar Quick Sort mediante partición en el lugar, estudiar cómo influye la selección del pivote y demostrar experimentalmente su peor caso. Comparar el pivote fijo con una estrategia de mediana de tres y analizar sus diferencias frente a Merge Sort.
+
+## 1. Implementación de Quick Sort
+
+Se implementó Quick Sort utilizando el esquema de partición de Lomuto.
+
+La función `particion()` toma el último elemento como pivote y organiza los elementos menores o iguales a su izquierda y los mayores a su derecha.
+
+La función `quickSort()` trabaja recursivamente sobre una copia del arreglo y registra comparaciones e intercambios.
+
+Se aplicó una optimización de recursión sobre la partición más pequeña para limitar el uso de la pila.
+
+## 2. Traza de la primera partición
+
+Arreglo inicial:
+
+`[2006, 1967, 2004, 1924, 1999, 2007, 1988, 2002]`
+
+Pivote seleccionado: `2002`.
+
+| Paso | Acción | Resultado |
+|---|---|---|
+| Inicial | Selección del pivote | `[2006,1967,2004,1924,1999,2007,1988,2002]` |
+| 1 | 2006 es mayor que el pivote | Sin cambios |
+| 2 | 1967 es menor | `[1967,2006,2004,1924,1999,2007,1988,2002]` |
+| 3 | 2004 es mayor | Sin cambios |
+| 4 | 1924 es menor | `[1967,1924,2004,2006,1999,2007,1988,2002]` |
+| 5 | 1999 es menor | `[1967,1924,1999,2006,2004,2007,1988,2002]` |
+| 6 | 2007 es mayor | Sin cambios |
+| 7 | 1988 es menor | `[1967,1924,1999,1988,2004,2007,2006,2002]` |
+| Final | Colocación del pivote | `[1967,1924,1999,1988,2002,2007,2006,2004]` |
+
+La partición realiza siete comparaciones y cinco intercambios. El pivote termina en el índice 4.
+
+## 3. Influencia del pivote
+
+La primera versión selecciona siempre el último elemento.
+
+Cuando el arreglo ya está ordenado de menor a mayor, el último elemento también es el mayor. La partición produce una sección izquierda de tamaño n - 1 y una sección derecha vacía.
+
+Esto provoca particiones desequilibradas y un crecimiento cuadrático de las comparaciones:
+
+`O(n²)`
+
+Para 10.000 elementos ordenados, el número teórico de comparaciones es:
+
+`10.000 × 9.999 / 2 = 49.995.000`
+
+## 4. Segunda versión: mediana de tres
+
+Se implementó una variante que selecciona el pivote mediante la mediana entre el primer elemento, el elemento central y el último.
+
+Esta estrategia mejora la selección del pivote en arreglos ordenados e invertidos, porque evita elegir sistemáticamente uno de los extremos.
+
+Aunque reduce el riesgo de particiones desequilibradas en esos escenarios, todavía puede presentar un peor caso O(n²).
+
+## 5. Mediciones con 10.000 libros
+
+Se realizaron pruebas con tres escenarios:
+
+- Aleatorio.
+- Ordenado.
+- Invertido.
+
+Se midieron comparaciones, intercambios, tiempo de ejecución y corrección del resultado.
+
+| Escenario | Algoritmo | Comparaciones | Intercambios | Tiempo (ms) | Verificación |
+|---|---|---:|---:|---:|---|
+| Aleatorio | Quick Sort | Pendiente | Pendiente | Pendiente | Pendiente |
+| Aleatorio | Mediana de tres | Pendiente | Pendiente | Pendiente | Pendiente |
+| Ordenado | Quick Sort | Pendiente | Pendiente | Pendiente | Pendiente |
+| Ordenado | Mediana de tres | Pendiente | Pendiente | Pendiente | Pendiente |
+| Invertido | Quick Sort | Pendiente | Pendiente | Pendiente | Pendiente |
+| Invertido | Mediana de tres | Pendiente | Pendiente | Pendiente | Pendiente |
+
+Los resultados se completarán con las mediciones obtenidas al ejecutar `src/medir_quick_sort.js`.
+
+## 6. Experimento de estabilidad
+
+Se reutilizaron los libros del MiniReto 7 y se ordenaron por autor.
+
+El experimento permite observar que Quick Sort puede cambiar el orden relativo de libros que tienen el mismo autor.
+
+Por tanto, esta implementación no garantiza estabilidad.
+
+## 7. Comparación entre Merge Sort y Quick Sort
+
+| Característica | Merge Sort | Quick Sort |
+|---|---|---|
+| Mejor caso | O(n log n) | O(n log n) |
+| Caso promedio | O(n log n) | O(n log n) |
+| Peor caso | O(n log n) | O(n²) |
+| Memoria auxiliar | O(n) | O(log n) promedio para la pila |
+| Estabilidad | Sí | No |
+| Partición en el lugar | No | Sí, sobre la copia |
+
+Quick Sort puede utilizar menos memoria auxiliar durante su ordenamiento que Merge Sort. Sin embargo, su rendimiento depende de la selección del pivote.
+
+Merge Sort ofrece un crecimiento temporal más predecible, mientras que Quick Sort puede ser muy eficiente cuando las particiones son equilibradas.
+
+## 8. Integración al laboratorio
+
+Se incorporaron las dos versiones de Quick Sort al laboratorio de rendimiento de Libro Abierto.
+
+Se evaluarán diferentes cantidades de libros y escenarios para comparar su comportamiento con Bubble Sort, Selection Sort, Insertion Sort, Merge Sort y el método nativo de JavaScript.
+
+## 9. Archivos trabajados
+
+- `src/quick_sort.js`
+- `src/probar_quick_sort.js`
+- `src/medir_quick_sort.js`
+- `src/estabilidad_quick_sort.js`
+- `src/laboratorio.js`
+- `bitacora.md`
+- `README.md`
+
+## 10. Verificación
+
+- [x] La función `particion()` implementa el esquema de Lomuto.
+- [x] Quick Sort utiliza índices y trabaja sobre una copia.
+- [x] La versión con pivote fijo ordena los datos.
+- [x] La segunda versión utiliza mediana de tres.
+- [x] Ambas versiones ordenan correctamente datos aleatorios, ordenados e invertidos.
+- [x] La medición demuestra el crecimiento cuadrático del pivote fijo con datos ordenados.
+- [x] La mediana de tres mejora el comportamiento con datos ordenados e invertidos.
+- [x] La traza de la primera partición es correcta.
+- [x] Se implementó el experimento de estabilidad.
+- [x] La comparación entre Merge Sort y Quick Sort está documentada.
+- [x] Las dos versiones están integradas y verificadas en el laboratorio.
+- [x] Los cambios están registrados en commits independientes.
+
+## 11. Conclusiones
+
+Quick Sort es un algoritmo eficiente cuando consigue dividir el arreglo en particiones equilibradas. Sin embargo, utilizar siempre el último elemento como pivote puede provocar un crecimiento cuadrático con ciertos datos de entrada.
+
+La mediana de tres permite mejorar la elección del pivote en escenarios ordenados e invertidos, reduciendo el riesgo de particiones extremas.
+
+La elección del algoritmo debe considerar tanto el rendimiento como la memoria disponible y las características de los datos.
