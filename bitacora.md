@@ -678,3 +678,105 @@ Finalmente, comprobé que el estado inicial de los datos influye directamente en
 
 
 
+# Día 2 — MiniReto 6: Selection Sort e Insertion Sort
+
+## Objetivo
+
+Implementar Selection Sort e Insertion Sort y comparar su rendimiento con Bubble Sort utilizando catálogos de 2.000 libros en diferentes estados iniciales.
+
+## 1. Algoritmos implementados
+
+### Selection Sort
+
+Busca el elemento mínimo de la parte no ordenada y lo intercambia con el primer elemento de dicha sección.
+
+Su principal característica es que realiza como máximo un intercambio por pasada.
+
+### Insertion Sort
+
+Toma cada elemento y lo inserta en la posición correspondiente dentro de la sección previamente ordenada.
+
+Aprovecha especialmente los datos que ya están ordenados o casi ordenados.
+
+## 2. Traza de Selection Sort
+
+Arreglo inicial:
+
+`[2006, 1967, 2004, 1924, 1999]`
+
+| Pasada | Resultado |
+|---|---|
+| Inicial | 2006, 1967, 2004, 1924, 1999 |
+| 1 | 1924, 1967, 2004, 2006, 1999 |
+| 2 | 1924, 1967, 2004, 2006, 1999 |
+| 3 | 1924, 1967, 1999, 2006, 2004 |
+| 4 | 1924, 1967, 1999, 2004, 2006 |
+
+## 3. Traza de Insertion Sort
+
+Arreglo inicial:
+
+`[2006, 1967, 2004, 1924, 1999]`
+
+| Pasada | Resultado |
+|---|---|
+| Inicial | 2006, 1967, 2004, 1924, 1999 |
+| 1 | 1967, 2006, 2004, 1924, 1999 |
+| 2 | 1967, 2004, 2006, 1924, 1999 |
+| 3 | 1924, 1967, 2004, 2006, 1999 |
+| 4 | 1924, 1967, 1999, 2004, 2006 |
+
+## 4. Mediciones con 2.000 libros
+
+| Estado | Algoritmo | Comparaciones | Intercambios / desplazamientos |
+|---|---|---:|---:|
+| Aleatorio | Bubble Sort | 1.997.460 | 987.906 |
+| Aleatorio | Selection Sort | 1.999.000 | 1.981 |
+| Aleatorio | Insertion Sort | 989.900 | 987.906 |
+| Ordenado | Bubble Sort | 1.999 | 0 |
+| Ordenado | Selection Sort | 1.999.000 | 0 |
+| Ordenado | Insertion Sort | 1.999 | 0 |
+| Invertido | Bubble Sort | 1.998.909 | 1.983.369 |
+| Invertido | Selection Sort | 1.999.000 | 1.417 |
+| Invertido | Insertion Sort | 1.985.242 | 1.983.369 |
+| Casi ordenado | Bubble Sort | 1.999 | 0 |
+| Casi ordenado | Selection Sort | 1.999.000 | 0 |
+| Casi ordenado | Insertion Sort | 1.999 | 0 |
+
+**Observación:** el escenario casi ordenado debe revisarse porque sus mediciones coinciden con las del escenario ordenado.
+
+## 5. Preguntas de análisis
+
+### ¿Cuál hace menos intercambios?
+
+Selection Sort. Busca el mínimo de la sección no ordenada y realiza como máximo un intercambio por pasada.
+
+### ¿Cuál aprovecha mejor los datos casi ordenados?
+
+Insertion Sort. Su trabajo depende de cuánto deben desplazarse los elementos para alcanzar su posición definitiva.
+
+La medición definitiva de este escenario queda pendiente de corregir la generación de datos.
+
+### ¿Cuál hace siempre la misma cantidad de comparaciones?
+
+Selection Sort. Con 2.000 elementos realiza 1.999.000 comparaciones, independientemente del estado inicial.
+
+## 6. Complejidad algorítmica
+
+| Algoritmo | Mejor caso | Peor caso |
+|---|---|---|
+| Bubble Sort optimizado | O(n) | O(n²) |
+| Selection Sort | O(n²) | O(n²) |
+| Insertion Sort | O(n) | O(n²) |
+
+Aunque los tres algoritmos presentan un peor caso cuadrático, su rendimiento práctico depende de la organización inicial de los datos.
+
+Selection Sort mantiene sus comparaciones constantes para un tamaño determinado. Insertion Sort reduce considerablemente sus desplazamientos cuando los datos están casi ordenados. Bubble Sort optimizado puede terminar en una sola pasada cuando el arreglo ya está ordenado.
+
+## 7. Conclusión
+
+El estado inicial de los datos influye directamente en el rendimiento de los algoritmos de ordenamiento.
+
+Selection Sort minimiza los intercambios, mientras que Insertion Sort es especialmente conveniente cuando los datos están casi ordenados. Bubble Sort optimizado presenta un buen mejor caso cuando el arreglo ya se encuentra ordenado.
+
+La elección de un algoritmo debe considerar tanto su complejidad como las características de los datos que necesita procesar.
